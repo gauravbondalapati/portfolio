@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gaurav Bondalapati | Portfolio</title>
+    <meta name="title" content="Gaurav Bondalapati | Developer | Austin">
+    <meta name="description" content="Gaurav is a developer from Austin specializing in Python, Java, and JavaScript.">
+    <meta name="keywords"
+        content="Gaurav, Gaurav Bondalapati, Austin developer, Austin programmer, full-stack developer, Python developer, Java developer, JavaScript developer, web developer, portfolio">
+    <meta name="author" content="Gaurav Bondalapati">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="bingbot" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gaurav Bondalapati Portfolio">
+    <meta property="og:title" content="Gaurav Bondalapati | Developer | Austin">
+    <meta property="og:description"
+        content="Gaurav is a developer from Austin specializing in Python, Java, and JavaScript.">
+    <meta property="og:image" content="./icon.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Gaurav Bondalapati Developer Portfolio Logo">
+    <meta property="og:locale" content="en_US">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gaurav Bondalapati | Developer | Austin">
+    <meta name="twitter:description"
+        content="Gaurav is a developer from Austin specializing in Python, Java, and JavaScript.">
+    <meta name="twitter:image" content="./icon.png">
+    <meta name="twitter:image:alt" content="Gaurav Bondalapati Developer Portfolio Logo">
+
+    <meta name="theme-color" content="#1e1e1e">
+    <meta name="apple-mobile-web-app-title" content="Gaurav">
+    <meta name="application-name" content="Gaurav Portfolio">
+    <meta name="subject" content="Developer Portfolio">
+    <meta name="rating" content="General">
+    <meta name="referrer" content="origin-when-cross-origin">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gaurav",
+        "alternateName": "Gaurav Bondalapati",
+        "image": "icon.png",
+        "description": "Developer from Austin specializing in Python, Java, and JavaScript.",
+        "jobTitle": "Developer",
+        "knowsAbout": ["Python", "Java", "JavaScript", "Web Development", "Software Engineering"],
+        "sameAs": [
+            "https://github.com/gauravbondalapati"
+        ],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Austin",
+            "addressRegion": "Texas",
+            "addressCountry": "United States"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Gaurav Bondalapati Portfolio",
+        "alternateName": "Gaurav Developer Portfolio",
+        "description": "Interactive terminal-style portfolio of Gaurav Bondalapati, a developer from Austin",
+        "author": {
+            "@type": "Person",
+            "name": "Gaurav",
+            "alternateName": "Gaurav Bondalapati"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Gaurav",
+            "alternateName": "Gaurav Bondalapati"
+        },
+        "dateCreated": "2026-07-13"
+    }
+    </script>
+
+    <link rel="icon" href="./icon.png">
+    <link rel="apple-touch-icon" href="./icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            background: url('./background.jpeg') no-repeat center center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-color: #161616;
+            position: relative;
+            color: #fff;
+            font-family: monospace;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('./background.jpeg') no-repeat center center;
+            background-size: cover;
+            filter: blur(10px);
+            transform: scale(1.1);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        #terminal {
+            background-color: #1e1e1e;
+            border: 1px solid rgba(113, 111, 114, 0.25);
+            padding: 0;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            resize: none;
+            box-sizing: border-box;
+            overflow: hidden;
+            border-radius: 10px;
+            min-width: 25%;
+            min-height: 25%;
+            flex: 1;
+            height: 100%;
+            transition: all .3s ease-in-out;
+            transform-origin: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, .5);
+            z-index: 10;
+        }
+
+        #terminal.minimized {
+            transform: scale(.1) !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #terminal.maximized {
+            position: fixed;
+            width: 100% !important;
+            height: 100% !important;
+            left: 0;
+            top: 0;
+            transform: none !important;
+            border-radius: 0;
+            z-index: 100;
+        }
+
+        #topbar {
+            background: #221e23;
+            color: #fff;
+            padding: 0 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: move;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            user-select: none;
+            height: 30px;
+            flex-shrink: 0;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            border-bottom: 1px solid #232323;
+        }
+
+        #window-buttons {
+            display: flex;
+            gap: 8px;
+            user-select: none;
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .macos-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 8px;
+            font-weight: bold;
+            color: transparent;
+            transition: all 0.1s ease;
+            line-height: 1;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .macos-btn.close {
+            background: #ff5f57;
+            border: 1px solid #e0443e;
+        }
+
+        .macos-btn.minimize {
+            background: #febc2e;
+            border: 1px solid #d4a123;
+        }
+
+        .macos-btn.maximize {
+            background: #28c840;
+            border: 1px solid #1aab29;
+        }
+
+        #window-buttons:hover .macos-btn {
+            color: rgba(0, 0, 0, 0.7);
+        }
+
+        .macos-btn.close:hover {
+            background: #ff4136;
+        }
+
+        .macos-btn.minimize:hover {
+            background: #ffae00;
+        }
+
+        .macos-btn.maximize:hover {
+            background: #1db83a;
+        }
+
+        .terminal-title {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .85);
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .terminal-title-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: cover;
+        }
+
+        #output-container {
+            display: flex;
+            flex-direction: column;
+            padding: 5px 10px;
+            flex-grow: 1;
+            overflow-y: auto;
+            font-family: 'SF Mono', Monaco, Menlo, monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .command-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .prompt {
+            margin-right: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #input {
+            font-family: 'SF Mono', Monaco, Menlo, monospace;
+            width: 100%;
+            border: none;
+            background: none;
+            color: #ccc;
+            outline: none;
+            flex-grow: 1;
+            padding: 0;
+            font-size: 13px;
+        }
+
+        #input::-webkit-contacts-auto-fill-button,
+        #input::-webkit-credentials-auto-fill-button {
+            visibility: hidden;
+            display: none !important;
+            pointer-events: none;
+            position: absolute;
+            right: 0;
+        }
+
+        .resize-handle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            cursor: nwse-resize;
+            background: linear-gradient(135deg, transparent 70%, #444 70%, #444 100%);
+            border-bottom-right-radius: 8px;
+        }
+
+        .command-output {
+            color: #c7c7c7;
+        }
+
+        .command-output .error {
+            color: #e06c75;
+        }
+
+        #output-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #output-container::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+
+        #output-container::-webkit-scrollbar-thumb {
+            background-color: #424242;
+            border-radius: 4px;
+        }
+
+        #output-container::-webkit-scrollbar-thumb:hover {
+            background-color: #555;
+        }
+
+        .modern-link {
+            color: #6ec2e8;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            text-decoration: underline;
+            transition: all .2s ease;
+            font-weight: normal;
+            display: inline-block;
+            margin: 2px 0;
+        }
+
+        .modern-link:hover {
+            color: #9dd5ed;
+            background-color: transparent;
+            box-shadow: none;
+        }
+
+        .modern-link.youtube {
+            color: #e06c75;
+        }
+
+        .modern-link.youtube:hover {
+            color: #e88b93;
+        }
+
+        .modern-link.twitter {
+            color: #6ec2e8;
+        }
+
+        .modern-link.twitter:hover {
+            color: #9dd5ed;
+        }
+
+        .modern-link.gunslol {
+            color: #e5c07b;
+        }
+
+        .modern-link.gunslol:hover {
+            color: #ecd095;
+        }
+
+        .modern-link.devpost {
+            color: #98c379;
+        }
+
+        .modern-link.devpost:hover {
+            color: #afd198;
+        }
+
+        .user-select-none {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        .layout-wrapper {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            transform-origin: center center;
+            transition: transform 0.15s ease;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 1;
+            overflow: hidden;
+            flex-shrink: 0;
+            max-height: 100%;
+        }
+
+        .clock-widget {
+            background: rgba(30, 30, 30, 0.95);
+            border-radius: 22px;
+            padding: clamp(16px, 2.5vh, 24px) clamp(20px, 2vw, 28px);
+            display: flex;
+            gap: clamp(16px, 2vw, 25px);
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            flex-shrink: 0;
+        }
+
+        .clock-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .clock-face {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            position: relative;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .clock-face.dark {
+            background: #505050;
+        }
+
+        .clock-face.dark .clock-number {
+            color: #fff;
+        }
+
+        .clock-face.dark .hour-hand,
+        .clock-face.dark .minute-hand {
+            background: #fff;
+        }
+
+        .clock-face.dark .clock-center {
+            background: #000;
+            border-color: #fff;
+        }
+
+        .clock-number {
+            position: absolute;
+            font-size: 13px;
+            font-weight: 400;
+            color: #000;
+            text-align: center;
+            transform: translate(-50%, -50%);
+        }
+
+        .clock-number.n12 {
+            top: 11px;
+            left: 45px;
+        }
+
+        .clock-number.n1 {
+            top: 15px;
+            left: 62px;
+        }
+
+        .clock-number.n2 {
+            top: 28px;
+            left: 75px;
+        }
+
+        .clock-number.n3 {
+            top: 45px;
+            left: 79px;
+        }
+
+        .clock-number.n4 {
+            top: 62px;
+            left: 75px;
+        }
+
+        .clock-number.n5 {
+            top: 75px;
+            left: 62px;
+        }
+
+        .clock-number.n6 {
+            top: 79px;
+            left: 45px;
+        }
+
+        .clock-number.n7 {
+            top: 75px;
+            left: 28px;
+        }
+
+        .clock-number.n8 {
+            top: 62px;
+            left: 15px;
+        }
+
+        .clock-number.n9 {
+            top: 45px;
+            left: 11px;
+        }
+
+        .clock-number.n10 {
+            top: 28px;
+            left: 15px;
+        }
+
+        .clock-number.n11 {
+            top: 15px;
+            left: 28px;
+        }
+
+        .clock-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        .hour-hand,
+        .minute-hand,
+        .second-hand {
+            position: absolute;
+            left: 50%;
+            bottom: 50%;
+            transform-origin: bottom center;
+            border-radius: 2px;
+        }
+
+        .hour-hand {
+            width: 4px;
+            height: 20px;
+            background: #000;
+            margin-left: -2px;
+            z-index: 3;
+        }
+
+        .minute-hand {
+            width: 3px;
+            height: 28px;
+            background: #000;
+            margin-left: -1.5px;
+            z-index: 2;
+        }
+
+        .second-hand {
+            width: 1.5px;
+            height: 32px;
+            background: #f5a623;
+            margin-left: -0.75px;
+            z-index: 4;
+        }
+
+        .clock-label {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .clock-info {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            font-style: italic;
+        }
+
+        .clock-diff {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+
+        .github-widget {
+            background: rgba(30, 30, 30, 0.95);
+            border-radius: 22px;
+            padding: clamp(14px, 2vh, 24px) clamp(18px, 2vw, 28px);
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            flex-shrink: 0;
+        }
+
+        .github-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .github-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .github-user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .github-username {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .github-username:hover {
+            color: #58a6ff;
+        }
+
+        .github-stats {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        .github-activity-title {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .github-activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .github-activity-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .github-activity-icon {
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 100%;
+            color: #fff;
+        }
+
+        .github-activity-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .github-activity-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        .github-activity-repo {
+            color: #58a6ff;
+            font-size: 10px;
+            text-decoration: none;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .github-activity-repo:hover {
+            text-decoration: underline;
+        }
+
+        .github-activity-time {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        .socials-widget {
+            background: rgba(30, 30, 30, 0.95);
+            border-radius: 22px;
+            padding: clamp(14px, 2vh, 24px) clamp(18px, 2vw, 28px);
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            user-select: none;
+            -webkit-user-select: none;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .socials-widget::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+            display: none;
+        }
+
+        .socials-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .socials-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .socials-title {
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .socials-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(6px, 1.2vh, 12px);
+            flex: 1;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: clamp(6px, 1vh, 12px) clamp(8px, 1vw, 14px);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+            flex: 1;
+        }
+
+        .social-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .social-icon.github {
+            background: #000;
+            color: #fff;
+        }
+
+        .social-icon.twitter {
+            background: #000;
+            color: #fff;
+        }
+
+        .social-icon.youtube {
+            background: #000;
+            color: #fff;
+        }
+
+        .social-icon.devpost {
+            background: #000;
+            color: #fff;
+        }
+
+        .social-icon.discord {
+            background: #000;
+            color: #fff;
+        }
+
+        .social-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .social-name {
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .social-handle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            .layout-wrapper {
+                padding: 10px;
+                flex-direction: column;
+            }
+
+            #terminal {
+                width: 100% !important;
+                height: 90% !important;
+                min-width: 95%;
+                min-height: 90%;
+                font-size: 14px;
+                transform: none !important;
+            }
+
+            #terminal.maximized {
+                width: 100% !important;
+                height: 100% !important;
+                left: 0 !important;
+                top: 0 !important;
+            }
+
+            #topbar {
+                height: 32px;
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            #window-buttons {
+                gap: 6px;
+            }
+
+            .macos-btn {
+                width: 10px;
+                height: 10px;
+            }
+
+            #output-container {
+                padding: 8px;
+                font-size: 13px;
+                line-height: 1.4;
+            }
+
+            #input {
+                font-size: 13px;
+            }
+
+            .resize-handle {
+                display: none;
+            }
+
+            .modern-link {
+                display: block;
+                margin: 4px 0;
+                padding: 8px 12px;
+                text-align: center;
+                border-radius: 6px;
+            }
+        }
+
+        .mobile-notice {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, .95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            font-family: monospace;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .mobile-notice-content {
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .mobile-notice h2 {
+            color: #fff;
+            margin: 0 0 20px 0;
+            font-size: 1.5em;
+            font-weight: normal;
+            letter-spacing: .5px;
+        }
+
+        .mobile-notice p {
+            margin: 0 0 25px 0;
+            line-height: 1.6;
+            color: #aaa;
+            font-size: .95em;
+        }
+
+        .acknowledge-btn {
+            background: transparent;
+            border: 1px solid #555;
+            padding: 12px 30px;
+            border-radius: 4px;
+            color: #fff;
+            font-family: monospace;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .acknowledge-btn:active {
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="sr-only">
+        <h1>Gaurav Bondalapati - Developer Portfolio</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#about">About Gaurav Bondalapati</a></li>
+                <li><a href="#skills">Programming Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact & Socials</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="sr-only" role="main">
+        <article id="about">
+            <h2>About Gaurav Bondalapati</h2>
+            <p>Hi, I'm Gaurav Bondalapati. I'm a developer based in Austin, Texas. I specialize in building software solutions using Python, Java, and JavaScript.</p>
+        </article>
+
+        <article id="skills">
+            <h2>Programming Skills & Technologies</h2>
+            <ul>
+                <li><strong>Python</strong> - Backend development, scripting, data processing</li>
+                <li><strong>Java</strong> - Application development, systems</li>
+                <li><strong>JavaScript</strong> - Web applications, interactive frontend, Node.js</li>
+                <li><strong>HTML/CSS</strong> - Responsive layouts, modern UI</li>
+            </ul>
+        </article>
+
+        <article id="projects">
+            <h2>Projects & Development Work</h2>
+            <p>Currently working on various software projects spanning web development, automation tools, and innovative applications. Most projects are in active development with plans to open source them in the future.</p>
+        </article>
+
+        <article id="contact">
+            <h2>Contact & Social Media</h2>
+            <ul>
+                <li><a href="https://github.com/gauravbondalapati" rel="me">GitHub - @gauravbondalapati</a></li>
+            </ul>
+        </article>
+    </main>
+
+    <div class="layout-wrapper">
+        <div class="sidebar">
+            <div class="clock-widget">
+                <div class="clock-item">
+                    <div class="clock-face" id="toronto-clock">
+                        <span class="clock-number n12">12</span>
+                        <span class="clock-number n1">1</span>
+                        <span class="clock-number n2">2</span>
+                        <span class="clock-number n3">3</span>
+                        <span class="clock-number n4">4</span>
+                        <span class="clock-number n5">5</span>
+                        <span class="clock-number n6">6</span>
+                        <span class="clock-number n7">7</span>
+                        <span class="clock-number n8">8</span>
+                        <span class="clock-number n9">9</span>
+                        <span class="clock-number n10">10</span>
+                        <span class="clock-number n11">11</span>
+                        <div class="hour-hand" id="toronto-hour"></div>
+                        <div class="minute-hand" id="toronto-minute"></div>
+                        <div class="second-hand" id="toronto-second"></div>
+                        <div class="clock-center"></div>
+                    </div>
+                    <span class="clock-label">My Time</span>
+                    <span class="clock-info" id="toronto-tz">America/Chicago</span>
+                    <span class="clock-diff" id="toronto-diff">+0HRS</span>
+                </div>
+                <div class="clock-item">
+                    <div class="clock-face dark" id="user-clock">
+                        <span class="clock-number n12">12</span>
+                        <span class="clock-number n1">1</span>
+                        <span class="clock-number n2">2</span>
+                        <span class="clock-number n3">3</span>
+                        <span class="clock-number n4">4</span>
+                        <span class="clock-number n5">5</span>
+                        <span class="clock-number n6">6</span>
+                        <span class="clock-number n7">7</span>
+                        <span class="clock-number n8">8</span>
+                        <span class="clock-number n9">9</span>
+                        <span class="clock-number n10">10</span>
+                        <span class="clock-number n11">11</span>
+                        <div class="hour-hand" id="user-hour"></div>
+                        <div class="minute-hand" id="user-minute"></div>
+                        <div class="second-hand" id="user-second"></div>
+                        <div class="clock-center"></div>
+                    </div>
+                    <span class="clock-label" id="user-location">Your Time</span>
+                    <span class="clock-info" id="user-tz">Loading...</span>
+                    <span class="clock-diff" id="user-diff">+0HRS</span>
+                </div>
+            </div>
+
+            <div class="github-widget">
+                <div class="github-header">
+                    <img src="./icon.png" alt="Gaurav" class="github-avatar">
+                    <div class="github-user-info">
+                        <a href="https://github.com/gauravbondalapati" target="_blank" class="github-username">gauravbondalapati</a>
+                        <span class="github-stats" id="github-stats">Loading…</span>
+                    </div>
+                </div>
+                <div class="github-activity-title">Recent Activity</div>
+                <div class="github-activity-list" id="github-activity"></div>
+            </div>
+
+            <div class="socials-widget">
+                <div class="socials-header">
+                    <img src="./icon.png" alt="Gaurav" class="socials-avatar">
+                    <span class="socials-title">Socials</span>
+                </div>
+                <div class="socials-list">
+                    <a href="https://github.com/gauravbondalapati" target="_blank" class="social-item">
+                        <div class="social-icon github"><i class="fa-brands fa-github"></i></div>
+                        <div class="social-info">
+                            <span class="social-name">GitHub</span>
+                            <span class="social-handle">@gauravbondalapati</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="terminal">
+            <div id="topbar">
+                <div id="window-buttons" class="user-select-none">
+                    <span class="macos-btn close" data-action="close">×</span>
+                    <span class="macos-btn minimize" data-action="minimize">−</span>
+                    <span class="macos-btn maximize" data-action="maximize">+</span>
+                </div>
+                <span class="terminal-title" id="terminal-title"><img src="./icon.png" alt=""
+                        class="terminal-title-icon">gaurav — zsh — 80×24</span>
+            </div>
+            <div id="output-container">
+                <div class="initial-message"
+                    style="color:#c7c7c7;font-family:'SF Mono',Monaco,Menlo,monospace;margin-bottom:10px;font-size:13px">
+                    <span style="color:#c7c7c7">Last update: Mon Jul 13 14:57:09 on ttys000</span><br><br>
+                    <pre style="color:#6ec2e8;margin:0;line-height:1.2;font-size:11px">
+ ██████╗  █████╗ ██╗   ██╗██████╗  █████╗ ██╗   ██╗
+██╔════╝ ██╔══██╗██║   ██║██╔══██╗██╔══██╗██║   ██║
+██║  ███╗███████║██║   ██║██████╔╝███████║██║   ██║
+██║   ██║██╔══██║██║   ██║██╔══██╗██╔══██║╚██╗ ██╔╝
+╚██████╔╝██║  ██║╚██████╔╝██║  ██║██║  ██║ ╚████╔╝ 
+ ╚══════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝  ╚═══╝  
+</pre><br>
+                    <span style="color:#c7c7c7">Hey there! I'm </span><span style="color:#e5c07b">Gaurav</span><span
+                        style="color:#c7c7c7"> (</span><span style="color:#6ec2e8">Gaurav Bondalapati</span><span
+                        style="color:#c7c7c7">)</span><br>
+                    <span style="color:#c7c7c7">A passionate </span><span style="color:#98c379">programmer</span><span
+                        style="color:#c7c7c7"> & </span><span style="color:#98c379">developer</span><span
+                        style="color:#c7c7c7"> from </span><span style="color:#e5c07b">Austin, Texas</span><br>
+                    <span style="color:#c7c7c7">Python, Java, and JavaScript Developer</span><br><br>
+                    <span style="color:#c7c7c7">Type </span><span style="color:#e5c07b">'help'</span><span
+                        style="color:#c7c7c7"> to explore available commands and learn more about me!</span><br>
+                    <span style="color:#7f848e">Try: whoami - skills - socials - github</span><br><br>
+                </div>
+                <div class="command-line">
+                    <span class="prompt" style="color:#c7c7c7">gaurav@Gauravs-MacBook-Pro ~ % </span>
+                    <input type="text" id="input" name="terminal-cmd-input" autofocus autocomplete="off"
+                        autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true"
+                        data-form-type="other" role="combobox" aria-autocomplete="none">
+                </div>
+            </div>
+            <div class="resize-handle"></div>
+        </div>
+    </div>
+
+    <div id="mobile-notice" class="mobile-notice" style="display:none">
+        <div class="mobile-notice-content">
+            <h2>Desktop Recommended</h2>
+            <p>This portfolio is optimized for desktop viewing with interactive features including draggable windows and
+                keyboard navigation.</p>
+            <p>You can continue on mobile, but the full experience is available on desktop.</p>
+            <button class="acknowledge-btn" onclick="dismissMobileNotice()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        let animationComplete = true;
+        let commandsran = [];
+        let isDragging = false;
+        let isResizing = false;
+        let dragStartX, dragStartY, dragTranslateX = 0, dragTranslateY = 0, dragStartTransX, dragStartTransY;
+        let originalDimensions = { width: '', height: '', transform: '' };
+
+        const terminal = document.getElementById('terminal');
+        const input = document.getElementById('input');
+        const outputContainer = document.getElementById('output-container');
+        const topbar = document.getElementById('topbar');
+
+        (function loadGithubActivity() {
+            const GH_USER = 'gauravbondalapati';
+            const statsEl = document.getElementById('github-stats');
+            const listEl = document.getElementById('github-activity');
+            if (!listEl) return;
+
+            const setMessage = (msg) => {
+                listEl.innerHTML = `<div class="github-activity-item"><div class="github-activity-content"><span class="github-activity-text">${msg}</span></div></div>`;
+            };
+            setMessage('Loading activity…');
+
+            const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+
+            const timeAgo = (iso) => {
+                const then = new Date(iso);
+                if (isNaN(then)) return '';
+                const now = new Date();
+                if (then.getFullYear() === now.getFullYear()) {
+                    return then.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                }
+                return then.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            };
+
+            const describe = (ev) => {
+                switch (ev.type) {
+                    case 'PushEvent':
+                        return { icon: 'fa-code-commit', text: 'Pushed a commit' };
+                    case 'ReleaseEvent': {
+                        const tag = ev.payload.release && ev.payload.release.tag_name;
+                        return { icon: 'fa-tag', text: tag ? `Released ${escapeHtml(tag)}` : 'Published a release' };
+                    }
+                    case 'WatchEvent':
+                        return { icon: 'fa-star', text: 'Starred repo' };
+                    case 'ForkEvent':
+                        return { icon: 'fa-code-fork', text: 'Forked repo' };
+                    case 'CreateEvent': {
+                        const t = ev.payload.ref_type || 'repository';
+                        return { icon: 'fa-folder-plus', text: `Created ${escapeHtml(t)}` };
+                    }
+                    case 'PublicEvent':
+                        return { icon: 'fa-unlock', text: 'Open sourced repo' };
+                    case 'PullRequestEvent':
+                        return { icon: 'fa-code-pull-request', text: `${ev.payload.action === 'closed' ? 'Closed' : 'Opened'} pull request` };
+                    case 'IssuesEvent':
+                        return { icon: 'fa-circle-dot', text: `${ev.payload.action === 'closed' ? 'Closed' : 'Opened'} an issue` };
+                    case 'IssueCommentEvent':
+                        return { icon: 'fa-comment', text: 'Commented on an issue' };
+                    default:
+                        return null;
+                }
+            };
+
+            fetch(`https://api.github.com/users/${GH_USER}`)
+                .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+                .then((u) => {
+                    if (statsEl) {
+                        statsEl.textContent = `${u.public_repos} repos • ${u.followers} followers`;
+                    }
+                })
+                .catch(() => { if (statsEl) statsEl.textContent = ''; });
+
+            const MAX_ITEMS = 3;
+
+            const render = (items) => {
+                if (!items.length) { setMessage('No recent public activity'); return; }
+                listEl.innerHTML = items.slice(0, MAX_ITEMS).map((it) => `
+                        <div class="github-activity-item">
+                            <span class="github-activity-icon"><i class="fa-solid ${it.icon}"></i></span>
+                            <div class="github-activity-content">
+                                <span class="github-activity-text">${escapeHtml(it.text)}</span>
+                                <a href="https://github.com/${escapeHtml(it.repo)}" target="_blank" class="github-activity-repo">${escapeHtml(it.repo)}</a>
+                                <span class="github-activity-time">${timeAgo(it.date)}</span>
+                            </div>
+                        </div>`).join('');
+            };
+
+            Promise.all([
+                fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=30`)
+                    .then((r) => r.ok ? r.json() : []).catch(() => []),
+                fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed&type=owner`)
+                    .then((r) => r.ok ? r.json() : []).catch(() => [])
+            ]).then(([events, repos]) => {
+                const items = [];
+                const seenRepos = new Set();
+
+                if (Array.isArray(events)) {
+                    for (const ev of events) {
+                        const d = describe(ev);
+                        const repo = ev.repo && ev.repo.name;
+                        if (!d || !repo || seenRepos.has(repo)) continue;
+                        seenRepos.add(repo);
+                        items.push({ ...d, repo, date: ev.created_at });
+                    }
+                }
+
+                if (Array.isArray(repos)) {
+                    for (const r of repos) {
+                        if (r.fork || seenRepos.has(r.full_name)) continue;
+                        seenRepos.add(r.full_name);
+                        items.push({
+                            icon: 'fa-code-commit',
+                            text: 'Pushed a commit',
+                            repo: r.full_name,
+                            date: r.pushed_at
+                        });
+                    }
+                }
+
+                items.sort((a, b) => new Date(b.date) - new Date(a.date));
+                render(items);
+            }).catch(() => setMessage('Could not load activity'));
+        })();
+
+        const commands = {
+            whoami: "<span style='color:#c7c7c7'>My name is </span><span style='color:#e5c07b'>Gaurav Bondalapati</span>.<br><span style='color:#c7c7c7'>I'm a </span><span style='color:#98c379'>developer</span><span style='color:#c7c7c7'> from Austin, Texas specializing in Python, Java, and JavaScript.</span><br><br><span style='color:#7f848e'>-></span> <span style='color:#c7c7c7'>Find out what I code in by running </span><span style='color:#e5c07b'>'skills'</span>",
+            skills: "<span style='color:#c7c7c7'>I'm skilled in:</span><br><br><span style='color:#6ec2e8'>Python</span><br><span style='color:#6ec2e8'>Java</span><br><span style='color:#6ec2e8'>JavaScript</span><br><span style='color:#6ec2e8'>HTML & CSS</span>",
+            github: "<a href='https://github.com/gauravbondalapati' target='_blank' class='modern-link'>My GitHub Profile</a>",
+            socials: "<a href='https://github.com/gauravbondalapati' target='_blank' class='modern-link'>GitHub Profile</a>",
+            projects: "<span style='color:#c7c7c7'>Working on open sourcing my projects</span><br><span style='color:#7f848e'>-</span> <span style='color:#c7c7c7'>Keep an eye on my GitHub for updates</span><br><span style='color:#7f848e'>-</span> <span style='color:#c7c7c7'>Various tools and applications in development</span>",
+            clear: "Clears the terminal screen",
+            cls: "Clears the terminal screen",
+            help: "Gives a list of available commands"
+        };
+
+        function isMobile() {
+            return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        function updateWelcomeTimes() {
+            const now = new Date();
+
+            const torontoOptions = {
+                timeZone: 'America/Chicago',
+                hour: 'numeric',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            const torontoTime = now.toLocaleTimeString('en-US', torontoOptions);
+
+            const userOptions = {
+                hour: 'numeric',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            const userTime = now.toLocaleTimeString('en-US', userOptions);
+
+            const torontoDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+            const userDate = new Date(now.toLocaleString('en-US'));
+            const diffMs = torontoDate - userDate;
+            const diffHours = Math.round(diffMs / (1000 * 60 * 60));
+
+            const torontoEl = document.getElementById('toronto-time');
+            const userEl = document.getElementById('user-time');
+            const comparisonEl = document.getElementById('time-comparison');
+
+            if (torontoEl) torontoEl.textContent = torontoTime;
+            if (userEl) userEl.textContent = userTime;
+
+            if (comparisonEl) {
+                if (diffHours === 0) {
+                    comparisonEl.innerHTML = "<span style='color:#98c379'>You're in the same timezone as me!</span>";
+                } else if (diffHours > 0) {
+                    comparisonEl.innerHTML = `<span style='color:#e5c07b'>Austin is ${Math.abs(diffHours)} hour${Math.abs(diffHours) !== 1 ? 's' : ''} ahead of you</span>`;
+                } else {
+                    comparisonEl.innerHTML = `<span style='color:#e5c07b'>Austin is ${Math.abs(diffHours)} hour${Math.abs(diffHours) !== 1 ? 's' : ''} behind you</span>`;
+                }
+            }
+        }
+
+        function showMobileNotice() {
+            if (isMobile()) document.getElementById('mobile-notice').style.display = 'flex';
+        }
+
+        function updateClockWidget() {
+            const now = new Date();
+            const torontoTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+            const userTime = now;
+
+            const torontoOffset = -5; // Chicago central standard/daylight offset approximate
+            const userOffset = -now.getTimezoneOffset() / 60;
+            const diffHours = Math.round((torontoOffset - userOffset));
+
+            setClockHands('toronto', torontoTime);
+
+            setClockHands('user', userTime);
+
+            const userTzEl = document.getElementById('user-tz');
+            if (userTzEl) {
+                try {
+                    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+                    userTzEl.textContent = tz || 'Local Time';
+                } catch (e) {
+                    userTzEl.textContent = 'Local Time';
+                }
+            }
+
+            const torontoDiff = document.getElementById('toronto-diff');
+            const userDiff = document.getElementById('user-diff');
+
+            if (torontoDiff) {
+                torontoDiff.textContent = '+0HRS';
+            }
+            if (userDiff) {
+                if (diffHours === 0) {
+                    userDiff.textContent = '+0HRS';
+                } else if (diffHours > 0) {
+                    userDiff.textContent = `+${Math.abs(diffHours)}HRS`;
+                } else {
+                    userDiff.textContent = `${diffHours}HRS`;
+                }
+            }
+        }
+
+        function setClockHands(prefix, time) {
+            const hours = time.getHours();
+            const minutes = time.getMinutes();
+            const seconds = time.getSeconds();
+
+            const hourDeg = (hours % 12) * 30 + minutes * 0.5;
+            const minuteDeg = minutes * 6;
+            const secondDeg = seconds * 6;
+
+            const hourHand = document.getElementById(`${prefix}-hour`);
+            const minuteHand = document.getElementById(`${prefix}-minute`);
+            const secondHand = document.getElementById(`${prefix}-second`);
+
+            if (hourHand) hourHand.style.transform = `rotate(${hourDeg}deg)`;
+            if (minuteHand) minuteHand.style.transform = `rotate(${minuteDeg}deg)`;
+            if (secondHand) secondHand.style.transform = `rotate(${secondDeg}deg)`;
+        }
+
+        function dismissMobileNotice() {
+            const notice = document.getElementById('mobile-notice');
+            notice.style.animation = 'fadeOut .3s ease-out forwards';
+            setTimeout(() => {
+                notice.style.display = 'none';
+                input.focus();
+            }, 300);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = '@keyframes fadeOut{from{opacity:1}to{opacity:0}}';
+        document.head.appendChild(style);
+
+        document.getElementById('mobile-notice')?.addEventListener('click', function (e) {
+            if (e.target === this) dismissMobileNotice();
+        });
+
+        window.addEventListener('load', () => {
+            showMobileNotice();
+            updateWelcomeTimes();
+            updateClockWidget();
+            setInterval(updateWelcomeTimes, 1000);
+            setInterval(updateClockWidget, 1000);
+            terminal.style.display = 'flex';
+            if (input) input.focus();
+            animationComplete = true;
+            updateTerminalSize();
+        });
+
+        function updateTerminalSize() {
+            const cols = Math.floor(terminal.offsetWidth / 8);
+            const rows = Math.floor((terminal.offsetHeight - 30) / 18);
+            const titleEl = document.getElementById('terminal-title');
+            if (titleEl) titleEl.innerHTML = `<img src="./icon.png" alt="" class="terminal-title-icon">gaurav — zsh — ${cols}×${rows}`;
+        }
+
+        window.addEventListener('resize', updateTerminalSize);
+
+        const resizeObserver = new ResizeObserver(() => {
+            updateTerminalSize();
+        });
+        resizeObserver.observe(terminal);
+
+        document.querySelectorAll('.macos-btn').forEach(button => {
+            button.addEventListener('click', function () {
+                const action = button.dataset.action;
+                if (action === 'maximize') {
+                    if (terminal.classList.contains('maximized')) {
+                        terminal.classList.remove('maximized');
+                        terminal.style.width = originalDimensions.width;
+                        terminal.style.height = originalDimensions.height;
+                        terminal.style.transform = originalDimensions.transform;
+                        setTimeout(updateTerminalSize, 350);
+                    } else {
+                        originalDimensions = {
+                            width: terminal.style.width || '',
+                            height: terminal.style.height || '',
+                            transform: terminal.style.transform || ''
+                        };
+                        terminal.classList.add('maximized');
+                        setTimeout(updateTerminalSize, 350);
+                    }
+                } else if (action === 'minimize' || action === 'close') {
+                    terminal.classList.add('minimized');
+                    setTimeout(() => {
+                        terminal.style.display = 'none';
+                        if (!document.getElementById('reopen-message')) {
+                            const reopenDiv = document.createElement('div');
+                            reopenDiv.id = 'reopen-message';
+                            reopenDiv.style = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;color:white;text-align:center;cursor:pointer;z-index:10001;padding:24px;box-sizing:border-box;background:transparent';
+                            reopenDiv.innerHTML = "You've closed/minimized my portfolio, press anywhere to reopen";
+                            document.body.appendChild(reopenDiv);
+                            document.body.addEventListener('click', function reopenListener() {
+                                const reopenMessage = document.getElementById('reopen-message');
+                                if (reopenMessage) reopenMessage.remove();
+                                terminal.style.display = 'flex';
+                                setTimeout(() => {
+                                    terminal.classList.remove('minimized');
+                                    input.focus();
+                                }, 10);
+                                document.body.removeEventListener('click', reopenListener);
+                            });
+                        }
+                    }, 300);
+                }
+            });
+        });
+
+        terminal.addEventListener('click', () => input.focus());
+
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowUp' && commandsran.length > 0) {
+                event.preventDefault();
+                input.value = commandsran.pop();
+            } else if (event.key === 'Tab') {
+                event.preventDefault();
+                const matchingCommands = Object.keys(commands).filter(c => c.startsWith(input.value.toLowerCase()));
+                if (matchingCommands.length === 1) input.value = matchingCommands[0];
+            } else if (event.key === 'Enter') {
+                const commandInput = input.value;
+                const command = commandInput.toLowerCase();
+
+                if (command === 'cls' || command === 'clear') {
+                    while (outputContainer.children.length > 1) {
+                        outputContainer.removeChild(outputContainer.children[0]);
+                    }
+                    input.value = '';
+                    return;
+                }
+
+                const newOutput = document.createElement('div');
+                newOutput.classList.add('command-line');
+                newOutput.innerHTML = `<span class="prompt" style="color:#c7c7c7">gaurav@Gauravs-MacBook-Pro ~ % </span><span style="color:#ccc">${commandInput}</span>`;
+
+                const commandResult = document.createElement('div');
+                commandResult.classList.add('command-output');
+                commandsran.push(commandInput);
+
+                if (commands[command]) {
+                    if (command === 'help') {
+                        commandResult.innerHTML = "<span style='color:#c7c7c7'>Here are all the commands you can use:</span><br><br>" +
+                            "<span style='color:#6ec2e8'>whoami</span> <span style='color:#7f848e'>- Learn more about me</span><br>" +
+                            "<span style='color:#6ec2e8'>skills</span> <span style='color:#7f848e'>- View programming languages & skills</span><br>" +
+                            "<span style='color:#6ec2e8'>github</span> <span style='color:#7f848e'>- View GitHub profile</span><br>" +
+                            "<span style='color:#6ec2e8'>socials</span> <span style='color:#7f848e'>- Social media & contact info</span><br>" +
+                            "<span style='color:#6ec2e8'>projects</span> <span style='color:#7f848e'>- Current development work</span><br>" +
+                            "<span style='color:#6ec2e8'>clear</span> <span style='color:#7f848e'>- Clear the terminal screen</span><br>" +
+                            "<span style='color:#6ec2e8'>help</span> <span style='color:#7f848e'>- Show this help menu</span><br><br>" +
+                            "<span style='color:#7f848e'>Tip: Use Tab for command auto-completion</span>";
+                    } else {
+                        commandResult.innerHTML = commands[command];
+                    }
+                } else if (command === '') {
+                    commandResult.innerHTML = '';
+                } else {
+                    commandResult.innerHTML = `<span class="error">zsh: command not found: ${commandInput}</span><br><span style="color:#7f848e">Type 'help' to see available commands</span>`;
+                }
+
+                outputContainer.insertBefore(newOutput, input.parentElement);
+                outputContainer.insertBefore(commandResult, input.parentElement);
+                outputContainer.insertBefore(document.createElement('br'), input.parentElement);
+                input.value = '';
+                outputContainer.scrollTop = outputContainer.scrollHeight;
+            }
+        });
+
+        topbar.addEventListener('mousedown', function (event) {
+            if (event.button !== 0 || isMobile()) return;
+            event.preventDefault();
+            isDragging = true;
+            dragStartX = event.clientX;
+            dragStartY = event.clientY;
+            dragStartTransX = dragTranslateX;
+            dragStartTransY = dragTranslateY;
+            terminal.classList.add('dragging');
+        });
+
+        topbar.addEventListener('dblclick', function () {
+            if (terminal.classList.contains('maximized') || isMobile()) return;
+            dragTranslateX = 0;
+            dragTranslateY = 0;
+            terminal.style.transition = 'all .3s ease-out';
+            terminal.style.transform = 'translate(0, 0)';
+            setTimeout(() => terminal.style.transition = 'all .3s ease-in-out', 300);
+        });
+
+        document.addEventListener('mousemove', function (event) {
+            if (isDragging && !terminal.classList.contains('maximized')) {
+                dragTranslateX = dragStartTransX + (event.clientX - dragStartX);
+                dragTranslateY = dragStartTransY + (event.clientY - dragStartY);
+                terminal.style.transition = 'none';
+                terminal.style.transform = `translate(${dragTranslateX}px, ${dragTranslateY}px)`;
+            }
+        });
+
+        document.addEventListener('mouseup', function () {
+            if (isDragging) {
+                isDragging = false;
+                terminal.classList.remove('dragging');
+                terminal.style.transition = 'all .3s ease-in-out';
+            }
+        });
+
+        document.addEventListener('mouseleave', function () {
+            if (isDragging) {
+                isDragging = false;
+                terminal.classList.remove('dragging');
+                terminal.style.transition = 'all .3s ease-in-out';
+            }
+        });
+
+        document.querySelector('.resize-handle').addEventListener('mousedown', function (event) {
+            if (terminal.classList.contains('maximized') || isMobile()) return;
+            event.preventDefault();
+            isResizing = true;
+            const startX = event.clientX;
+            const startY = event.clientY;
+            const startWidth = terminal.offsetWidth;
+            const startHeight = terminal.offsetHeight;
+
+            function resize(e) {
+                if (!isResizing) return;
+                terminal.style.transition = 'none';
+                const minWidth = parseInt(getComputedStyle(terminal).minWidth) || 250;
+                const minHeight = parseInt(getComputedStyle(terminal).minHeight) || 200;
+                terminal.style.width = `${Math.max(minWidth, startWidth + (e.clientX - startX))}px`;
+                terminal.style.height = `${Math.max(minHeight, startHeight + (e.clientY - startY))}px`;
+            }
+
+            function stopResize() {
+                if (isResizing) {
+                    isResizing = false;
+                    setTimeout(() => terminal.style.transition = 'all .3s ease-in-out', 50);
+                    document.removeEventListener('mousemove', resize);
+                    document.removeEventListener('mouseup', stopResize);
+                }
+            }
+
+            document.addEventListener('mousemove', resize);
+            document.addEventListener('mouseup', stopResize);
+        });
+
+        let currentScale = 1;
+        const layoutWrapper = document.querySelector('.layout-wrapper');
+
+        document.addEventListener('keydown', function (e) {
+            if (!(e.metaKey || e.ctrlKey)) return;
+            if (e.key === '=' || e.key === '+') {
+                e.preventDefault();
+                currentScale = Math.min(currentScale + 0.1, 1);
+                layoutWrapper.style.transform = currentScale === 1 ? '' : `scale(${currentScale})`;
+                setTimeout(updateTerminalSize, 200);
+            } else if (e.key === '-') {
+                e.preventDefault();
+                currentScale = Math.max(currentScale - 0.1, 0.3);
+                layoutWrapper.style.transform = `scale(${currentScale})`;
+                setTimeout(updateTerminalSize, 200);
+            } else if (e.key === '0') {
+                e.preventDefault();
+                currentScale = 1;
+                layoutWrapper.style.transform = '';
+                setTimeout(updateTerminalSize, 200);
+            }
+        });
+
+        document.addEventListener('wheel', function (e) {
+            if (e.ctrlKey || e.metaKey) {
+                e.preventDefault();
+                if (e.deltaY < 0) {
+                    currentScale = Math.min(currentScale + 0.05, 1);
+                } else {
+                    currentScale = Math.max(currentScale - 0.05, 0.3);
+                }
+                layoutWrapper.style.transform = currentScale === 1 ? '' : `scale(${currentScale})`;
+                setTimeout(updateTerminalSize, 200);
+            }
+        }, { passive: false });
+    </script>
+</body>
+
+</html>
