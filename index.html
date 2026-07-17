@@ -93,22 +93,164 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
     <style>
+        /* Design Tokens & Theme Variables */
+        :root {
+            --bg-image: url('./background.jpeg');
+            --bg-color: #161616;
+            --bg-blur: 10px;
+            --terminal-bg: #1e1e1e;
+            --terminal-border: rgba(113, 111, 114, 0.25);
+            --topbar-bg: #221e23;
+            --topbar-border: #232323;
+            --text-primary: #ffffff;
+            --text-secondary: #ccc;
+            --text-muted: #7f848e;
+            --accent-cyan: #6ec2e8;
+            --accent-green: #98c379;
+            --accent-yellow: #e5c07b;
+            --accent-red: #e06c75;
+            --accent-purple: #cba6f7;
+            --card-bg: rgba(30, 30, 30, 0.75);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --scrollbar-track: #1e1e1e;
+            --scrollbar-thumb: #424242;
+            --scrollbar-thumb-hover: #555;
+            --glow-effect: 0 0 10px rgba(110, 194, 232, 0.3);
+        }
+
+        /* Theme Override Rules */
+        .theme-dracula {
+            --bg-color: #1e1f29;
+            --terminal-bg: #282a36;
+            --terminal-border: rgba(98, 114, 164, 0.4);
+            --topbar-bg: #1e1f29;
+            --topbar-border: #44475a;
+            --text-primary: #f8f8f2;
+            --text-secondary: #f8f8f2;
+            --text-muted: #6272a4;
+            --accent-cyan: #8be9fd;
+            --accent-green: #50fa7b;
+            --accent-yellow: #f1fa8c;
+            --accent-red: #ff5555;
+            --accent-purple: #bd93f9;
+            --card-bg: rgba(40, 42, 54, 0.75);
+            --card-border: rgba(98, 114, 164, 0.25);
+            --scrollbar-track: #282a36;
+            --scrollbar-thumb: #44475a;
+            --scrollbar-thumb-hover: #6272a4;
+            --glow-effect: 0 0 10px rgba(189, 147, 249, 0.4);
+        }
+
+        .theme-nord {
+            --bg-color: #242933;
+            --terminal-bg: #2e3440;
+            --terminal-border: rgba(76, 86, 106, 0.4);
+            --topbar-bg: #2e3440;
+            --topbar-border: #3b4252;
+            --text-primary: #eceff4;
+            --text-secondary: #e5e9f0;
+            --text-muted: #4c566a;
+            --accent-cyan: #88c0d0;
+            --accent-green: #a3be8c;
+            --accent-yellow: #ebcb8b;
+            --accent-red: #bf616a;
+            --accent-purple: #b48ead;
+            --card-bg: rgba(46, 52, 64, 0.8);
+            --card-border: rgba(76, 86, 106, 0.3);
+            --scrollbar-track: #2e3440;
+            --scrollbar-thumb: #3b4252;
+            --scrollbar-thumb-hover: #4c566a;
+            --glow-effect: 0 0 10px rgba(136, 192, 208, 0.3);
+        }
+
+        .theme-catppuccin {
+            --bg-color: #11111b;
+            --terminal-bg: #1e1e2e;
+            --terminal-border: rgba(180, 190, 254, 0.25);
+            --topbar-bg: #181825;
+            --topbar-border: #313244;
+            --text-primary: #cdd6f4;
+            --text-secondary: #a6adc8;
+            --text-muted: #585b70;
+            --accent-cyan: #89dceb;
+            --accent-green: #a6e3a1;
+            --accent-yellow: #f9e2af;
+            --accent-red: #f38ba8;
+            --accent-purple: #cba6f7;
+            --card-bg: rgba(30, 30, 46, 0.75);
+            --card-border: rgba(180, 190, 254, 0.15);
+            --scrollbar-track: #1e1e2e;
+            --scrollbar-thumb: #313244;
+            --scrollbar-thumb-hover: #45475a;
+            --glow-effect: 0 0 10px rgba(203, 166, 247, 0.4);
+        }
+
+        .theme-synthwave {
+            --bg-color: #1a0826;
+            --terminal-bg: #262335;
+            --terminal-border: rgba(255, 126, 219, 0.4);
+            --topbar-bg: #241b2f;
+            --topbar-border: #ff7edb;
+            --text-primary: #f0e6f6;
+            --text-secondary: #e2c5f1;
+            --text-muted: #685e79;
+            --accent-cyan: #36f9f6;
+            --accent-green: #72f1b8;
+            --accent-yellow: #fede5d;
+            --accent-red: #fe4450;
+            --accent-purple: #ff7edb;
+            --card-bg: rgba(38, 35, 53, 0.75);
+            --card-border: rgba(255, 126, 219, 0.2);
+            --scrollbar-track: #262335;
+            --scrollbar-thumb: #ff7edb;
+            --scrollbar-thumb-hover: #36f9f6;
+            --glow-effect: 0 0 12px rgba(255, 126, 219, 0.6), 0 0 2px rgba(54, 249, 246, 0.5);
+        }
+
+        .theme-matrix {
+            --bg-image: none;
+            --bg-color: #000000;
+            --terminal-bg: #000000;
+            --terminal-border: #00ff00;
+            --topbar-bg: #001100;
+            --topbar-border: #00ff00;
+            --text-primary: #00ff00;
+            --text-secondary: #00ff00;
+            --text-muted: #003300;
+            --accent-cyan: #00ff00;
+            --accent-green: #00ff00;
+            --accent-yellow: #00ff00;
+            --accent-red: #00ff00;
+            --accent-purple: #00ff00;
+            --card-bg: rgba(0, 0, 0, 0.9);
+            --card-border: #00ff00;
+            --scrollbar-track: #000000;
+            --scrollbar-thumb: #005500;
+            --scrollbar-thumb-hover: #00ff00;
+            --glow-effect: 0 0 10px rgba(0, 255, 0, 0.8);
+        }
+
+        /* Base resets and animations */
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
-            background: url('./background.jpeg') no-repeat center center;
+            background: var(--bg-image) no-repeat center center;
             background-attachment: fixed;
             background-size: cover;
-            background-color: #161616;
+            background-color: var(--bg-color);
             position: relative;
-            color: #fff;
+            color: var(--text-primary);
             font-family: monospace;
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         body::before {
@@ -118,283 +260,31 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('./background.jpeg') no-repeat center center;
+            background: var(--bg-image) no-repeat center center;
             background-size: cover;
-            filter: blur(10px);
+            filter: blur(var(--bg-blur));
             transform: scale(1.1);
             pointer-events: none;
-            z-index: -1;
+            z-index: -2;
+            transition: filter 0.4s ease;
         }
 
-        #terminal {
-            background-color: #1e1e1e;
-            border: 1px solid rgba(113, 111, 114, 0.25);
-            padding: 0;
-            display: none;
+        /* Main Container to stack sections */
+        .site-container {
+            display: flex;
             flex-direction: column;
+            width: 100%;
+        }
+
+        /* Hero Section occupies the viewport */
+        .hero-section {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             position: relative;
-            resize: none;
-            box-sizing: border-box;
             overflow: hidden;
-            border-radius: 10px;
-            min-width: 25%;
-            min-height: 25%;
-            flex: 1;
-            height: 100%;
-            transition: all .3s ease-in-out;
-            transform-origin: center;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, .5);
-            z-index: 10;
-        }
-
-        #terminal.minimized {
-            transform: scale(.1) !important;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        #terminal.maximized {
-            position: fixed;
-            width: 100% !important;
-            height: 100% !important;
-            left: 0;
-            top: 0;
-            transform: none !important;
-            border-radius: 0;
-            z-index: 100;
-        }
-
-        #topbar {
-            background: #221e23;
-            color: #fff;
-            padding: 0 12px;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: move;
-            position: sticky;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            user-select: none;
-            height: 30px;
-            flex-shrink: 0;
-            border-top-left-radius: 10px;
-            border-top-right-radius: 10px;
-            border-bottom: 1px solid #232323;
-        }
-
-        #window-buttons {
-            display: flex;
-            gap: 8px;
-            user-select: none;
-            position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .macos-btn {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 8px;
-            font-weight: bold;
-            color: transparent;
-            transition: all 0.1s ease;
-            line-height: 1;
-            text-align: center;
-            box-sizing: border-box;
-        }
-
-        .macos-btn.close {
-            background: #ff5f57;
-            border: 1px solid #e0443e;
-        }
-
-        .macos-btn.minimize {
-            background: #febc2e;
-            border: 1px solid #d4a123;
-        }
-
-        .macos-btn.maximize {
-            background: #28c840;
-            border: 1px solid #1aab29;
-        }
-
-        #window-buttons:hover .macos-btn {
-            color: rgba(0, 0, 0, 0.7);
-        }
-
-        .macos-btn.close:hover {
-            background: #ff4136;
-        }
-
-        .macos-btn.minimize:hover {
-            background: #ffae00;
-        }
-
-        .macos-btn.maximize:hover {
-            background: #1db83a;
-        }
-
-        .terminal-title {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .85);
-            font-weight: 400;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .terminal-title-icon {
-            width: 16px;
-            height: 16px;
-            object-fit: cover;
-        }
-
-        #output-container {
-            display: flex;
-            flex-direction: column;
-            padding: 5px 10px;
-            flex-grow: 1;
-            overflow-y: auto;
-            font-family: 'SF Mono', Monaco, Menlo, monospace;
-            font-size: 13px;
-            line-height: 1.4;
-        }
-
-        .command-line {
-            display: flex;
-            align-items: center;
-            flex-wrap: nowrap;
-        }
-
-        .prompt {
-            margin-right: 8px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        #input {
-            font-family: 'SF Mono', Monaco, Menlo, monospace;
-            width: 100%;
-            border: none;
-            background: none;
-            color: #ccc;
-            outline: none;
-            flex-grow: 1;
-            padding: 0;
-            font-size: 13px;
-        }
-
-        #input::-webkit-contacts-auto-fill-button,
-        #input::-webkit-credentials-auto-fill-button {
-            visibility: hidden;
-            display: none !important;
-            pointer-events: none;
-            position: absolute;
-            right: 0;
-        }
-
-        .resize-handle {
-            position: absolute;
-            bottom: 0;
-            right: 0;
-            width: 15px;
-            height: 15px;
-            cursor: nwse-resize;
-            background: linear-gradient(135deg, transparent 70%, #444 70%, #444 100%);
-            border-bottom-right-radius: 8px;
-        }
-
-        .command-output {
-            color: #c7c7c7;
-        }
-
-        .command-output .error {
-            color: #e06c75;
-        }
-
-        #output-container::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        #output-container::-webkit-scrollbar-track {
-            background: #1e1e1e;
-        }
-
-        #output-container::-webkit-scrollbar-thumb {
-            background-color: #424242;
-            border-radius: 4px;
-        }
-
-        #output-container::-webkit-scrollbar-thumb:hover {
-            background-color: #555;
-        }
-
-        .modern-link {
-            color: #6ec2e8;
-            background-color: transparent;
-            padding: 0;
-            border-radius: 0;
-            text-decoration: underline;
-            transition: all .2s ease;
-            font-weight: normal;
-            display: inline-block;
-            margin: 2px 0;
-        }
-
-        .modern-link:hover {
-            color: #9dd5ed;
-            background-color: transparent;
-            box-shadow: none;
-        }
-
-        .modern-link.youtube {
-            color: #e06c75;
-        }
-
-        .modern-link.youtube:hover {
-            color: #e88b93;
-        }
-
-        .modern-link.twitter {
-            color: #6ec2e8;
-        }
-
-        .modern-link.twitter:hover {
-            color: #9dd5ed;
-        }
-
-        .modern-link.gunslol {
-            color: #e5c07b;
-        }
-
-        .modern-link.gunslol:hover {
-            color: #ecd095;
-        }
-
-        .modern-link.devpost {
-            color: #98c379;
-        }
-
-        .modern-link.devpost:hover {
-            color: #afd198;
-        }
-
-        .user-select-none {
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
         }
 
         .layout-wrapper {
@@ -403,11 +293,133 @@
             padding: 20px;
             width: 100%;
             height: 100%;
+            max-width: 1400px;
             box-sizing: border-box;
             transform-origin: center center;
             transition: transform 0.15s ease;
         }
 
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            z-index: 10;
+            user-select: none;
+        }
+
+        .scroll-indicator i {
+            font-size: 18px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translate(-50%, 0);
+            }
+            40% {
+                transform: translate(-50%, -8px);
+            }
+            60% {
+                transform: translate(-50%, -4px);
+            }
+        }
+
+        /* Matrix rain canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            display: none;
+            opacity: 0.8;
+        }
+
+        /* CRT Screen Effects overlay */
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 99999;
+            display: none;
+        }
+
+        .crt-overlay.active {
+            display: block;
+        }
+
+        /* Chromatic aberration & scanlines */
+        .crt-overlay::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 99999;
+            background-size: 100% 4px, 6px 100%;
+        }
+
+        .crt-overlay::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: rgba(18, 16, 16, 0.1);
+            opacity: 0;
+            z-index: 99999;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.27861; }
+            5% { opacity: 0.34769; }
+            10% { opacity: 0.23604; }
+            15% { opacity: 0.90626; }
+            20% { opacity: 0.18128; }
+            25% { opacity: 0.83891; }
+            30% { opacity: 0.65583; }
+            35% { opacity: 0.67807; }
+            40% { opacity: 0.26599; }
+            45% { opacity: 0.84693; }
+            50% { opacity: 0.96019; }
+            55% { opacity: 0.13594; }
+            60% { opacity: 0.88013; }
+            65% { opacity: 0.58551; }
+            70% { opacity: 0.61711; }
+            75% { opacity: 0.39341; }
+            80% { opacity: 0.48068; }
+            85% { opacity: 0.50267; }
+            90% { opacity: 0.86719; }
+            95% { opacity: 0.6831; }
+            100% { opacity: 0.46368; }
+        }
+
+        .crt-active * {
+            text-shadow: 0.5px 0 1px rgba(0, 255, 0, 0.6), -0.5px 0 1px rgba(255, 0, 0, 0.5);
+            animation: crt-glow 0.05s infinite alternate;
+        }
+
+        @keyframes crt-glow {
+            0% { filter: brightness(0.98) contrast(1.02); }
+            100% { filter: brightness(1.02) contrast(0.98); }
+        }
+
+        /* Sidebar and terminal rules */
         .sidebar {
             display: flex;
             flex-direction: column;
@@ -418,9 +430,22 @@
             max-height: 100%;
         }
 
-        .clock-widget {
-            background: rgba(30, 30, 30, 0.95);
+        .clock-widget, .github-widget, .socials-widget {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
             border-radius: 22px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .clock-widget:hover, .github-widget:hover, .socials-widget:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-effect);
+        }
+
+        /* Clocks */
+        .clock-widget {
             padding: clamp(16px, 2.5vh, 24px) clamp(20px, 2vw, 28px);
             display: flex;
             gap: clamp(16px, 2vw, 25px);
@@ -447,7 +472,7 @@
         }
 
         .clock-face.dark {
-            background: #505050;
+            background: #333333;
         }
 
         .clock-face.dark .clock-number {
@@ -473,65 +498,18 @@
             transform: translate(-50%, -50%);
         }
 
-        .clock-number.n12 {
-            top: 11px;
-            left: 45px;
-        }
-
-        .clock-number.n1 {
-            top: 15px;
-            left: 62px;
-        }
-
-        .clock-number.n2 {
-            top: 28px;
-            left: 75px;
-        }
-
-        .clock-number.n3 {
-            top: 45px;
-            left: 79px;
-        }
-
-        .clock-number.n4 {
-            top: 62px;
-            left: 75px;
-        }
-
-        .clock-number.n5 {
-            top: 75px;
-            left: 62px;
-        }
-
-        .clock-number.n6 {
-            top: 79px;
-            left: 45px;
-        }
-
-        .clock-number.n7 {
-            top: 75px;
-            left: 28px;
-        }
-
-        .clock-number.n8 {
-            top: 62px;
-            left: 15px;
-        }
-
-        .clock-number.n9 {
-            top: 45px;
-            left: 11px;
-        }
-
-        .clock-number.n10 {
-            top: 28px;
-            left: 15px;
-        }
-
-        .clock-number.n11 {
-            top: 15px;
-            left: 28px;
-        }
+        .clock-number.n12 { top: 11px; left: 45px; }
+        .clock-number.n1 { top: 15px; left: 62px; }
+        .clock-number.n2 { top: 28px; left: 75px; }
+        .clock-number.n3 { top: 45px; left: 79px; }
+        .clock-number.n4 { top: 62px; left: 75px; }
+        .clock-number.n5 { top: 75px; left: 62px; }
+        .clock-number.n6 { top: 79px; left: 45px; }
+        .clock-number.n7 { top: 75px; left: 28px; }
+        .clock-number.n8 { top: 62px; left: 15px; }
+        .clock-number.n9 { top: 45px; left: 11px; }
+        .clock-number.n10 { top: 28px; left: 15px; }
+        .clock-number.n11 { top: 15px; left: 28px; }
 
         .clock-center {
             position: absolute;
@@ -546,9 +524,7 @@
             z-index: 10;
         }
 
-        .hour-hand,
-        .minute-hand,
-        .second-hand {
+        .hour-hand, .minute-hand, .second-hand {
             position: absolute;
             left: 50%;
             bottom: 50%;
@@ -581,267 +557,1006 @@
         }
 
         .clock-label {
-            color: #fff;
+            color: var(--text-primary);
             font-size: 15px;
             font-weight: 600;
             margin-top: 4px;
         }
 
         .clock-info {
-            color: rgba(255, 255, 255, 0.6);
+            color: var(--text-secondary);
+            opacity: 0.6;
             font-size: 12px;
             font-style: italic;
         }
 
         .clock-diff {
-            color: rgba(255, 255, 255, 0.6);
+            color: var(--text-secondary);
+            opacity: 0.6;
             font-size: 12px;
         }
 
-        .github-widget {
-            background: rgba(30, 30, 30, 0.95);
-            border-radius: 22px;
-            padding: clamp(14px, 2vh, 24px) clamp(18px, 2vw, 28px);
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+        /* Terminal Styles */
+        #terminal {
+            background-color: var(--terminal-bg);
+            border: 1px solid var(--terminal-border);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, .5);
+            color: var(--text-primary);
+            padding: 0;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            resize: none;
+            box-sizing: border-box;
+            overflow: hidden;
+            border-radius: 10px;
+            min-width: 25%;
+            min-height: 25%;
+            flex: 1;
+            height: 100%;
+            transition: all .3s ease-in-out;
+            transform-origin: center;
+            z-index: 10;
+        }
+
+        #terminal.minimized {
+            transform: scale(.1) !important;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #terminal.maximized {
+            position: fixed;
+            width: 100% !important;
+            height: 100% !important;
+            left: 0;
+            top: 0;
+            transform: none !important;
+            border-radius: 0;
+            z-index: 100;
+        }
+
+        #topbar {
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--topbar-border);
+            color: var(--text-primary);
+            padding: 0 12px;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: move;
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
             user-select: none;
-            -webkit-user-select: none;
+            height: 30px;
+            flex-shrink: 0;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        #window-buttons {
+            display: flex;
+            gap: 8px;
+            user-select: none;
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .macos-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 8px;
+            font-weight: bold;
+            color: transparent;
+            transition: all 0.1s ease;
+            line-height: 1;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .macos-btn.close { background: #ff5f57; border: 1px solid #e0443e; }
+        .macos-btn.minimize { background: #febc2e; border: 1px solid #d4a123; }
+        .macos-btn.maximize { background: #28c840; border: 1px solid #1aab29; }
+        #window-buttons:hover .macos-btn { color: rgba(0, 0, 0, 0.7); }
+
+        .terminal-title {
+            font-size: 13px;
+            color: var(--text-primary);
+            opacity: 0.85;
+            font-weight: 400;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .terminal-title-icon {
+            width: 16px;
+            height: 16px;
+            object-fit: cover;
+        }
+
+        #output-container {
+            display: flex;
+            flex-direction: column;
+            padding: 5px 10px;
+            flex-grow: 1;
+            overflow-y: auto;
+            font-family: 'SF Mono', Monaco, Menlo, monospace;
+            font-size: 13px;
+            line-height: 1.4;
+            color: var(--text-secondary);
+        }
+
+        .command-line {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+
+        .prompt {
+            margin-right: 8px;
+            white-space: nowrap;
             flex-shrink: 0;
         }
 
-        .github-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        #input {
+            font-family: 'SF Mono', Monaco, Menlo, monospace;
+            width: 100%;
+            border: none;
+            background: none;
+            color: var(--text-secondary);
+            outline: none;
+            flex-grow: 1;
+            padding: 0;
+            font-size: 13px;
         }
 
-        .github-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+        .resize-handle {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 15px;
+            height: 15px;
+            cursor: nwse-resize;
+            background: linear-gradient(135deg, transparent 70%, #444 70%, #444 100%);
+            border-bottom-right-radius: 8px;
         }
 
-        .github-user-info {
+        .command-output {
+            color: var(--text-secondary);
+        }
+
+        .command-output .error {
+            color: var(--accent-red);
+        }
+
+        #output-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #output-container::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+
+        #output-container::-webkit-scrollbar-thumb {
+            background-color: var(--scrollbar-thumb);
+            border-radius: 4px;
+        }
+
+        #output-container::-webkit-scrollbar-thumb:hover {
+            background-color: var(--scrollbar-thumb-hover);
+        }
+
+        .modern-link {
+            color: var(--accent-cyan);
+            background-color: transparent;
+            padding: 0;
+            text-decoration: underline;
+            transition: all .2s ease;
+            font-weight: normal;
+            display: inline-block;
+            margin: 2px 0;
+        }
+
+        .modern-link:hover {
+            color: var(--text-primary);
+        }
+
+        /* Nano Editor styling inside terminal */
+        .nano-container {
             display: flex;
             flex-direction: column;
-        }
-
-        .github-username {
+            height: 100%;
+            width: 100%;
+            background: #000;
             color: #fff;
-            font-size: 15px;
-            font-weight: 600;
-            text-decoration: none;
+            font-family: 'SF Mono', Monaco, Menlo, monospace;
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 50;
         }
 
-        .github-username:hover {
-            color: #58a6ff;
+        .nano-header {
+            background: #fff;
+            color: #000;
+            padding: 2px 10px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
         }
 
-        .github-stats {
-            color: rgba(255, 255, 255, 0.5);
+        .nano-textarea {
+            flex-grow: 1;
+            background: #000;
+            color: #fff;
+            border: none;
+            outline: none;
+            resize: none;
+            padding: 8px;
+            font-family: 'SF Mono', Monaco, Menlo, monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .nano-footer {
+            background: #222;
+            color: #fff;
+            padding: 4px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
             font-size: 11px;
-            margin-top: 2px;
         }
 
-        .github-activity-title {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .nano-shortcut {
+            white-space: nowrap;
+        }
+
+        .nano-key {
+            background: #444;
+            color: #fff;
+            padding: 1px 4px;
+            border-radius: 2px;
+            margin-right: 4px;
+        }
+
+        /* Games Canvas layout */
+        .game-container {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 40;
+            background: #0d0d0d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-header {
+            width: 100%;
+            background: #161616;
+            border-bottom: 1px solid #333;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .game-canvas-wrapper {
+            position: relative;
+            margin: 10px 0;
+        }
+
+        .game-canvas {
+            background: #000;
+            border: 2px solid #333;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .game-overlay h2 {
+            color: var(--accent-red);
+            margin: 0 0 15px 0;
+        }
+
+        .game-btn {
+            background: var(--accent-green);
+            border: none;
+            color: #000;
+            padding: 8px 20px;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: transform 0.1s ease;
+        }
+
+        .game-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Website Expansion Grid Layout */
+        .website-sections {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .section-title {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+            font-size: clamp(24px, 4vw, 32px);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            border-left: 4px solid var(--accent-cyan);
+            padding-left: 12px;
+        }
+
+        /* Widgets styles */
+        .widget-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            backdrop-filter: blur(12px);
+            padding: 24px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .widget-card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: var(--glow-effect);
+            transform: translateY(-2px);
+        }
+
+        /* About Me Widget Styles */
+        .about-widget {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 30px;
+        }
+
+        .profile-avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-avatar-placeholder {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px dashed var(--accent-cyan);
+            background: rgba(255, 255, 255, 0.03);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar-placeholder i {
+            font-size: 40px;
+            color: var(--accent-cyan);
+            opacity: 0.7;
             margin-bottom: 8px;
         }
 
-        .github-activity-list {
+        .about-details {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 16px;
         }
 
-        .github-activity-item {
+        .about-title {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--accent-yellow);
+            margin: 0;
+        }
+
+        .about-text {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .about-meta {
             display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 8px;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .meta-pill {
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-        }
-
-        .github-activity-icon {
-            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 12px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            width: 20px;
-            height: 100%;
-            color: #fff;
+            gap: 6px;
+            color: var(--text-secondary);
         }
 
-        .github-activity-content {
+        .meta-pill i {
+            color: var(--accent-cyan);
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--accent-cyan);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* In The Classroom Widget */
+        .classroom-grid {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 30px;
+        }
+
+        .courses-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 10px;
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .courses-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .courses-list::-webkit-scrollbar-thumb {
+            background-color: var(--scrollbar-thumb);
+            border-radius: 3px;
+        }
+
+        .course-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s ease;
+        }
+
+        .course-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .course-badge {
+            background: rgba(110, 194, 232, 0.15);
+            color: var(--accent-cyan);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .academic-stats {
             display: flex;
             flex-direction: column;
-            flex: 1;
-            min-width: 0;
+            gap: 15px;
+            justify-content: center;
         }
 
-        .github-activity-text {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 11px;
-            line-height: 1.3;
+        .academic-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
         }
 
-        .github-activity-repo {
-            color: #58a6ff;
-            font-size: 10px;
-            text-decoration: none;
-            white-space: nowrap;
+        .academic-val {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--accent-green);
+            margin: 5px 0;
+        }
+
+        /* Activities Widget */
+        .activities-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .activity-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
             overflow: hidden;
-            text-overflow: ellipsis;
+            transition: all 0.3s ease;
         }
 
-        .github-activity-repo:hover {
-            text-decoration: underline;
+        .activity-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            background: rgba(255, 255, 255, 0.02);
         }
 
-        .github-activity-time {
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 9px;
+        .activity-header:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .activity-icon-bullet {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(110, 194, 232, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--accent-cyan);
+        }
+
+        .activity-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .activity-toggle-icon {
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .activity-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .activity-body {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .activity-body ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .activity-body li {
+            margin-bottom: 8px;
+        }
+
+        .activity-card.expanded .activity-content {
+            max-height: 500px;
+        }
+
+        .activity-card.expanded .activity-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Certifications Widget */
+        .certifications-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .cert-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cert-icon {
+            font-size: 28px;
+            color: var(--accent-yellow);
+        }
+
+        .cert-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cert-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .cert-issuer {
+            font-size: 12px;
+            color: var(--text-muted);
             margin-top: 2px;
         }
 
-        .socials-widget {
-            background: rgba(30, 30, 30, 0.95);
-            border-radius: 22px;
-            padding: clamp(14px, 2vh, 24px) clamp(18px, 2vw, 28px);
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+        /* Music Widget Layout */
+        .music-widget-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .music-player-simulation {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 14px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            overflow-y: auto;
-            overflow-x: hidden;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-            user-select: none;
-            -webkit-user-select: none;
-            flex: 1;
-            min-height: 0;
+            gap: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .socials-widget::-webkit-scrollbar {
-            width: 0;
-            height: 0;
-            display: none;
+        .now-playing-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+            font-weight: bold;
         }
 
-        .socials-header {
+        .now-playing-track-info {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 15px;
         }
 
-        .socials-avatar {
-            width: 36px;
-            height: 36px;
+        .spotify-vinyl {
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
+            background: radial-gradient(circle, #2c3e50 10%, #000 30%, #2c3e50 50%, #000 70%);
+            animation: rotate 6s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
             border: 2px solid rgba(255, 255, 255, 0.2);
         }
 
-        .socials-title {
-            color: #fff;
-            font-size: 15px;
-            font-weight: 600;
+        .spotify-vinyl::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #111;
+            position: absolute;
         }
 
-        .socials-list {
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .track-details {
             display: flex;
             flex-direction: column;
-            gap: clamp(6px, 1.2vh, 12px);
-            flex: 1;
         }
 
-        .social-item {
+        .track-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .track-artist {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .player-controls {
             display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: clamp(6px, 1vh, 12px) clamp(8px, 1vw, 14px);
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-            text-decoration: none;
-            transition: background 0.2s ease;
-            flex: 1;
-        }
-
-        .social-item:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .social-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 7px;
-            display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 16px;
+            align-items: center;
+            gap: 20px;
+            font-size: 18px;
+            margin-top: 10px;
+            color: var(--text-secondary);
         }
 
-        .social-icon.github {
-            background: #000;
-            color: #fff;
+        .player-controls i {
+            cursor: pointer;
         }
 
-        .social-icon.twitter {
-            background: #000;
-            color: #fff;
+        .music-favorites-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .social-icon.youtube {
-            background: #000;
-            color: #fff;
+        .fav-music-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
         }
 
-        .social-icon.devpost {
-            background: #000;
-            color: #fff;
-        }
-
-        .social-icon.discord {
-            background: #000;
-            color: #fff;
-        }
-
-        .social-info {
+        .fav-music-meta {
             display: flex;
             flex-direction: column;
         }
 
-        .social-name {
-            color: #fff;
+        /* Quotes Widget */
+        .quotes-widget-container {
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .quote-text {
+            font-style: italic;
+            font-size: 18px;
+            line-height: 1.5;
+            text-align: center;
+            color: var(--accent-yellow);
+            transition: opacity 0.5s ease;
+            max-width: 80%;
+        }
+
+        .quote-author {
             font-size: 13px;
-            font-weight: 500;
+            margin-top: 12px;
+            color: var(--text-muted);
+            transition: opacity 0.5s ease;
         }
 
-        .social-handle {
-            color: rgba(255, 255, 255, 0.5);
+        /* Photo Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .gallery-item-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 12px;
+            gap: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-placeholder {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--accent-cyan);
+        }
+
+        .gallery-item-placeholder i {
+            font-size: 24px;
+        }
+
+        /* Lightbox */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10002;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-placeholder {
+            width: 400px;
+            height: 300px;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-family: monospace;
+        }
+
+        /* Interactive World Map Widget */
+        .map-widget-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .world-map-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Map pins */
+        .map-pin {
+            fill: var(--accent-red);
+            cursor: pointer;
+            transition: transform 0.2s ease, fill 0.2s ease;
+        }
+
+        .map-pin:hover {
+            fill: var(--accent-yellow);
+            transform: scale(1.3);
+            transform-origin: center;
+        }
+
+        .map-pin-pulse {
+            fill: var(--accent-red);
+            opacity: 0.4;
+            animation: pin-pulse 1.8s infinite ease-out;
+        }
+
+        @keyframes pin-pulse {
+            0% { r: 5px; opacity: 0.6; }
+            100% { r: 15px; opacity: 0; }
+        }
+
+        .map-tooltip {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid var(--accent-cyan);
+            padding: 12px 18px;
+            border-radius: 8px;
+            color: #fff;
+            pointer-events: none;
+            font-family: monospace;
+            max-width: 250px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .map-tooltip-title {
+            font-weight: bold;
+            color: var(--accent-yellow);
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .map-tooltip-desc {
             font-size: 11px;
+            color: #ccc;
+            line-height: 1.3;
         }
 
+        /* Mobile responsive fixes */
         @media (max-width: 768px) {
+            .about-widget {
+                grid-template-columns: 1fr;
+            }
+            .profile-avatar-container {
+                align-items: center;
+            }
+            .classroom-grid {
+                grid-template-columns: 1fr;
+            }
+            .music-widget-content {
+                grid-template-columns: 1fr;
+            }
             .sidebar {
                 display: none;
             }
         }
 
         @media (max-width: 600px) {
-            body {
-                padding: 0;
-                box-sizing: border-box;
-            }
-
             .layout-wrapper {
                 padding: 10px;
                 flex-direction: column;
@@ -971,6 +1686,10 @@
 </head>
 
 <body>
+    <!-- Screen Overlay Filters -->
+    <canvas id="matrix-canvas"></canvas>
+    <div class="crt-overlay" id="crt-overlay"></div>
+
     <header class="sr-only">
         <h1>Gaurav Bondalapati - Developer Portfolio</h1>
         <nav aria-label="Main navigation">
@@ -988,7 +1707,6 @@
             <h2>About Gaurav Bondalapati</h2>
             <p>Hi, I'm Gaurav Bondalapati. I'm a developer based in Austin, Texas. I specialize in building software solutions using Python, Java, and JavaScript.</p>
         </article>
-
         <article id="skills">
             <h2>Programming Skills & Technologies</h2>
             <ul>
@@ -998,115 +1716,106 @@
                 <li><strong>HTML/CSS</strong> - Responsive layouts, modern UI</li>
             </ul>
         </article>
-
-        <article id="projects">
-            <h2>Projects & Development Work</h2>
-            <p>Currently working on various software projects spanning web development, automation tools, and innovative applications. Most projects are in active development with plans to open source them in the future.</p>
-        </article>
-
-        <article id="contact">
-            <h2>Contact & Social Media</h2>
-            <ul>
-                <li><a href="https://github.com/gauravbondalapati" rel="me">GitHub - @gauravbondalapati</a></li>
-            </ul>
-        </article>
     </main>
 
-    <div class="layout-wrapper">
-        <div class="sidebar">
-            <div class="clock-widget">
-                <div class="clock-item">
-                    <div class="clock-face" id="toronto-clock">
-                        <span class="clock-number n12">12</span>
-                        <span class="clock-number n1">1</span>
-                        <span class="clock-number n2">2</span>
-                        <span class="clock-number n3">3</span>
-                        <span class="clock-number n4">4</span>
-                        <span class="clock-number n5">5</span>
-                        <span class="clock-number n6">6</span>
-                        <span class="clock-number n7">7</span>
-                        <span class="clock-number n8">8</span>
-                        <span class="clock-number n9">9</span>
-                        <span class="clock-number n10">10</span>
-                        <span class="clock-number n11">11</span>
-                        <div class="hour-hand" id="toronto-hour"></div>
-                        <div class="minute-hand" id="toronto-minute"></div>
-                        <div class="second-hand" id="toronto-second"></div>
-                        <div class="clock-center"></div>
-                    </div>
-                    <span class="clock-label">My Time</span>
-                    <span class="clock-info" id="toronto-tz">America/Chicago</span>
-                    <span class="clock-diff" id="toronto-diff">+0HRS</span>
-                </div>
-                <div class="clock-item">
-                    <div class="clock-face dark" id="user-clock">
-                        <span class="clock-number n12">12</span>
-                        <span class="clock-number n1">1</span>
-                        <span class="clock-number n2">2</span>
-                        <span class="clock-number n3">3</span>
-                        <span class="clock-number n4">4</span>
-                        <span class="clock-number n5">5</span>
-                        <span class="clock-number n6">6</span>
-                        <span class="clock-number n7">7</span>
-                        <span class="clock-number n8">8</span>
-                        <span class="clock-number n9">9</span>
-                        <span class="clock-number n10">10</span>
-                        <span class="clock-number n11">11</span>
-                        <div class="hour-hand" id="user-hour"></div>
-                        <div class="minute-hand" id="user-minute"></div>
-                        <div class="second-hand" id="user-second"></div>
-                        <div class="clock-center"></div>
-                    </div>
-                    <span class="clock-label" id="user-location">Your Time</span>
-                    <span class="clock-info" id="user-tz">Loading...</span>
-                    <span class="clock-diff" id="user-diff">+0HRS</span>
-                </div>
-            </div>
-
-            <div class="github-widget">
-                <div class="github-header">
-                    <img src="./icon.png" alt="Gaurav" class="github-avatar">
-                    <div class="github-user-info">
-                        <a href="https://github.com/gauravbondalapati" target="_blank" class="github-username">gauravbondalapati</a>
-                        <span class="github-stats" id="github-stats">Loading…</span>
-                    </div>
-                </div>
-                <div class="github-activity-title">Recent Activity</div>
-                <div class="github-activity-list" id="github-activity"></div>
-            </div>
-
-            <div class="socials-widget">
-                <div class="socials-header">
-                    <img src="./icon.png" alt="Gaurav" class="socials-avatar">
-                    <span class="socials-title">Socials</span>
-                </div>
-                <div class="socials-list">
-                    <a href="https://github.com/gauravbondalapati" target="_blank" class="social-item">
-                        <div class="social-icon github"><i class="fa-brands fa-github"></i></div>
-                        <div class="social-info">
-                            <span class="social-name">GitHub</span>
-                            <span class="social-handle">@gauravbondalapati</span>
+    <div class="site-container">
+        <!-- Hero Section: Desktop Workspace Emulator -->
+        <section class="hero-section" id="home">
+            <div class="layout-wrapper">
+                <div class="sidebar">
+                    <div class="clock-widget">
+                        <div class="clock-item">
+                            <div class="clock-face" id="toronto-clock">
+                                <span class="clock-number n12">12</span>
+                                <span class="clock-number n1">1</span>
+                                <span class="clock-number n2">2</span>
+                                <span class="clock-number n3">3</span>
+                                <span class="clock-number n4">4</span>
+                                <span class="clock-number n5">5</span>
+                                <span class="clock-number n6">6</span>
+                                <span class="clock-number n7">7</span>
+                                <span class="clock-number n8">8</span>
+                                <span class="clock-number n9">9</span>
+                                <span class="clock-number n10">10</span>
+                                <span class="clock-number n11">11</span>
+                                <div class="hour-hand" id="toronto-hour"></div>
+                                <div class="minute-hand" id="toronto-minute"></div>
+                                <div class="second-hand" id="toronto-second"></div>
+                                <div class="clock-center"></div>
+                            </div>
+                            <span class="clock-label">My Time</span>
+                            <span class="clock-info" id="toronto-tz">America/Chicago</span>
+                            <span class="clock-diff" id="toronto-diff">+0HRS</span>
                         </div>
-                    </a>
-                </div>
-            </div>
-        </div>
+                        <div class="clock-item">
+                            <div class="clock-face dark" id="user-clock">
+                                <span class="clock-number n12">12</span>
+                                <span class="clock-number n1">1</span>
+                                <span class="clock-number n2">2</span>
+                                <span class="clock-number n3">3</span>
+                                <span class="clock-number n4">4</span>
+                                <span class="clock-number n5">5</span>
+                                <span class="clock-number n6">6</span>
+                                <span class="clock-number n7">7</span>
+                                <span class="clock-number n8">8</span>
+                                <span class="clock-number n9">9</span>
+                                <span class="clock-number n10">10</span>
+                                <span class="clock-number n11">11</span>
+                                <div class="hour-hand" id="user-hour"></div>
+                                <div class="minute-hand" id="user-minute"></div>
+                                <div class="second-hand" id="user-second"></div>
+                                <div class="clock-center"></div>
+                            </div>
+                            <span class="clock-label" id="user-location">Your Time</span>
+                            <span class="clock-info" id="user-tz">Loading...</span>
+                            <span class="clock-diff" id="user-diff">+0HRS</span>
+                        </div>
+                    </div>
 
-        <div id="terminal">
-            <div id="topbar">
-                <div id="window-buttons" class="user-select-none">
-                    <span class="macos-btn close" data-action="close">×</span>
-                    <span class="macos-btn minimize" data-action="minimize">−</span>
-                    <span class="macos-btn maximize" data-action="maximize">+</span>
+                    <div class="github-widget">
+                        <div class="github-header">
+                            <img src="./icon.png" alt="Gaurav" class="github-avatar">
+                            <div class="github-user-info">
+                                <a href="https://github.com/gauravbondalapati" target="_blank" class="github-username">gauravbondalapati</a>
+                                <span class="github-stats" id="github-stats">Loading…</span>
+                            </div>
+                        </div>
+                        <div class="github-activity-title">Recent Activity</div>
+                        <div class="github-activity-list" id="github-activity"></div>
+                    </div>
+
+                    <div class="socials-widget">
+                        <div class="socials-header">
+                            <img src="./icon.png" alt="Gaurav" class="socials-avatar">
+                            <span class="socials-title">Socials</span>
+                        </div>
+                        <div class="socials-list">
+                            <a href="https://github.com/gauravbondalapati" target="_blank" class="social-item">
+                                <div class="social-icon github"><i class="fa-brands fa-github"></i></div>
+                                <div class="social-info">
+                                    <span class="social-name">GitHub</span>
+                                    <span class="social-handle">@gauravbondalapati</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <span class="terminal-title" id="terminal-title"><img src="./icon.png" alt=""
-                        class="terminal-title-icon">gaurav — zsh — 80×24</span>
-            </div>
-            <div id="output-container">
-                <div class="initial-message"
-                    style="color:#c7c7c7;font-family:'SF Mono',Monaco,Menlo,monospace;margin-bottom:10px;font-size:13px">
-                    <span style="color:#c7c7c7">Last update: Mon Jul 13 14:57:09 on ttys000</span><br><br>
-                    <pre style="color:#6ec2e8;margin:0;line-height:1.2;font-size:11px">
+
+                <div id="terminal">
+                    <div id="topbar">
+                        <div id="window-buttons" class="user-select-none">
+                            <span class="macos-btn close" data-action="close">×</span>
+                            <span class="macos-btn minimize" data-action="minimize">−</span>
+                            <span class="macos-btn maximize" data-action="maximize">+</span>
+                        </div>
+                        <span class="terminal-title" id="terminal-title"><img src="./icon.png" alt=""
+                                class="terminal-title-icon">gaurav — zsh — 80×24</span>
+                    </div>
+                    <div id="output-container">
+                        <div class="initial-message"
+                            style="color:#c7c7c7;font-family:'SF Mono',Monaco,Menlo,monospace;margin-bottom:10px;font-size:13px">
+                            <span style="color:#c7c7c7">Last update: Mon Jul 13 14:57:09 on ttys000</span><br><br>
+                            <pre style="color:#6ec2e8;margin:0;line-height:1.2;font-size:11px">
  ██████╗  █████╗ ██╗   ██╗██████╗  █████╗ ██╗   ██╗
 ██╔════╝ ██╔══██╗██║   ██║██╔══██╗██╔══██╗██║   ██║
 ██║  ███╗███████║██║   ██║██████╔╝███████║██║   ██║
@@ -1114,28 +1823,392 @@
 ╚██████╔╝██║  ██║╚██████╔╝██║  ██║██║  ██║ ╚████╔╝ 
  ╚══════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝  ╚═══╝  
 </pre><br>
-                    <span style="color:#c7c7c7">Hey there! I'm </span><span style="color:#e5c07b">Gaurav</span><span
-                        style="color:#c7c7c7"> (</span><span style="color:#6ec2e8">Gaurav Bondalapati</span><span
-                        style="color:#c7c7c7">)</span><br>
-                    <span style="color:#c7c7c7">A passionate </span><span style="color:#98c379">programmer</span><span
-                        style="color:#c7c7c7"> & </span><span style="color:#98c379">developer</span><span
-                        style="color:#c7c7c7"> from </span><span style="color:#e5c07b">Austin, Texas</span><br>
-                    <span style="color:#c7c7c7">Python, Java, and JavaScript Developer</span><br><br>
-                    <span style="color:#c7c7c7">Type </span><span style="color:#e5c07b">'help'</span><span
-                        style="color:#c7c7c7"> to explore available commands and learn more about me!</span><br>
-                    <span style="color:#7f848e">Try: whoami - skills - socials - github</span><br><br>
-                </div>
-                <div class="command-line">
-                    <span class="prompt" style="color:#c7c7c7">gaurav@Gauravs-MacBook-Pro ~ % </span>
-                    <input type="text" id="input" name="terminal-cmd-input" autofocus autocomplete="off"
-                        autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true"
-                        data-form-type="other" role="combobox" aria-autocomplete="none">
+                            <span style="color:#c7c7c7">Hey there! I'm </span><span style="color:#e5c07b">Gaurav</span><span
+                                style="color:#c7c7c7"> (</span><span style="color:#6ec2e8">Gaurav Bondalapati</span><span
+                                style="color:#c7c7c7">)</span><br>
+                            <span style="color:#c7c7c7">A passionate </span><span style="color:#98c379">programmer</span><span
+                                style="color:#c7c7c7"> & </span><span style="color:#98c379">developer</span><span
+                                style="color:#c7c7c7"> from </span><span style="color:#e5c07b">Austin, Texas</span><br>
+                            <span style="color:#c7c7c7">Python, Java, and JavaScript Developer</span><br><br>
+                            <span style="color:#c7c7c7">Type </span><span style="color:#e5c07b">'help'</span><span
+                                style="color:#c7c7c7"> to explore available commands and learn more about me!</span><br>
+                            <span style="color:#7f848e">Try: whoami - skills - socials - github</span><br><br>
+                        </div>
+                        <div class="command-line">
+                            <span class="prompt" style="color:#c7c7c7">gaurav@Gauravs-MacBook-Pro ~ % </span>
+                            <input type="text" id="input" name="terminal-cmd-input" autofocus autocomplete="off"
+                                autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true"
+                                data-form-type="other" role="combobox" aria-autocomplete="none">
+                        </div>
+                    </div>
+                    <div class="resize-handle"></div>
                 </div>
             </div>
-            <div class="resize-handle"></div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" onclick="document.getElementById('about-section').scrollIntoView({behavior:'smooth'})">
+                <span>Explore Profile</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- Main Expanded Content Area -->
+        <div class="website-sections">
+            
+            <!-- About Me Widget -->
+            <section id="about-section">
+                <div class="section-title">About Me</div>
+                <div class="widget-card about-widget">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar-placeholder">
+                            <div>
+                                <i class="fa-regular fa-user"></i><br>
+                                <span>Future Profile Picture</span>
+                            </div>
+                        </div>
+                        <div class="about-meta">
+                            <span class="meta-pill"><i class="fa-solid fa-location-dot"></i> Austin, TX</span>
+                        </div>
+                    </div>
+                    <div class="about-details">
+                        <h3 class="about-title">Hey, I'm Gaurav.</h3>
+                        <p class="about-text">
+                            I'm a high school student in Austin interested in electrical engineering, robotics, embedded systems, AI, and building products people actually use.
+                        </p>
+                        <div class="quick-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">4.0</div>
+                                <div class="stat-label">Unweighted GPA</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">2+</div>
+                                <div class="stat-label">Years of FTC Robotics</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">15+</div>
+                                <div class="stat-label">AP / Adv Courses</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- In The Classroom Widget -->
+            <section id="education-section">
+                <div class="section-title">In The Classroom</div>
+                <div class="widget-card classroom-grid">
+                    <div class="courses-list">
+                        <div class="course-item">
+                            <span>AP Computer Science A</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Physics 1</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Physics 2</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Precalculus</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Calculus AB</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Statistics</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Human Geography</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP World History</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Language & Composition</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP Spanish 4</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>AP U.S. History</span>
+                            <span class="course-badge">AP</span>
+                        </div>
+                        <div class="course-item">
+                            <span>Computer Science 1 Advanced</span>
+                            <span class="course-badge">Adv</span>
+                        </div>
+                        <div class="course-item">
+                            <span>Marketing</span>
+                            <span class="course-badge">Elective</span>
+                        </div>
+                        <div class="course-item">
+                            <span>Business Info Management</span>
+                            <span class="course-badge">Elective</span>
+                        </div>
+                        <div class="course-item">
+                            <span>Business Management 1</span>
+                            <span class="course-badge">Elective</span>
+                        </div>
+                    </div>
+                    <div class="academic-stats">
+                        <div class="academic-card">
+                            <div class="stat-label">UNWEIGHTED GPA</div>
+                            <div class="academic-val">4.0</div>
+                        </div>
+                        <div class="academic-card">
+                            <div class="stat-label">CLASS RANK</div>
+                            <div class="academic-val" style="color:var(--text-muted); font-size: 20px;">TBD</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Activities & Leadership Widget -->
+            <section id="activities-section">
+                <div class="section-title">Activities & Leadership</div>
+                <div class="activities-container">
+                    
+                    <!-- DECA -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-title-group">
+                                <div class="activity-icon-bullet"><i class="fa-solid fa-award"></i></div>
+                                <span class="activity-name">DECA (Business & Marketing Club)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down activity-toggle-icon"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-body">
+                                <ul>
+                                    <li>International 2nd Place Winner & 2× ICDC Qualifier</li>
+                                    <li>2× State Champion & 2× District Champion</li>
+                                    <li>District 5 Toolbox Team Member: Collaborated to design and distribute competitive resources supporting over 34 schools across the district.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- YIS -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-title-group">
+                                <div class="activity-icon-bullet"><i class="fa-solid fa-chart-line"></i></div>
+                                <span class="activity-name">Young Investors Society (YIS)</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down activity-toggle-icon"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-body">
+                                <ul>
+                                    <li>6th Place Global Finalist | International Finance Bowl</li>
+                                    <li>Global Youth Investment Summit Qualifier</li>
+                                    <li>Competed as one of the top 100 stock pitch teams in the world.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FTC Robotics -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-title-group">
+                                <div class="activity-icon-bullet"><i class="fa-solid fa-robot"></i></div>
+                                <span class="activity-name">FTC Robotics</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down activity-toggle-icon"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-body">
+                                <ul>
+                                    <li>Co-Captain</li>
+                                    <li>Led a rookie team to qualify for Semi-Regionals.</li>
+                                    <li>Twice awarded 2nd Place Connect Award for excellence in community integration and robotics outreach.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Science Olympiad -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-title-group">
+                                <div class="activity-icon-bullet"><i class="fa-solid fa-flask"></i></div>
+                                <span class="activity-name">Science Olympiad</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down activity-toggle-icon"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-body">
+                                <ul>
+                                    <li>Team Director</li>
+                                    <li>Spearheaded team strategy and preparation, leading the school to a historic 3rd place overall finish at the UT Regionals.</li>
+                                    <li>Multiple individual top 5 finishes across competitive events.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hackathons -->
+                    <div class="activity-card">
+                        <div class="activity-header">
+                            <div class="activity-title-group">
+                                <div class="activity-icon-bullet"><i class="fa-solid fa-code"></i></div>
+                                <span class="activity-name">Hackathons & Technical Achievements</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down activity-toggle-icon"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-body">
+                                <ul>
+                                    <li>Most Technical Award – JecHacks (2026)</li>
+                                    <li>4th Place Overall – FreshHacks (2024)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications & Music Column Widget -->
+            <section id="certifications-music-section" style="display:grid; grid-template-columns: 1fr 1fr; gap:30px;">
+                <div>
+                    <div class="section-title">Certifications</div>
+                    <div class="widget-card certifications-list">
+                        <div class="cert-card">
+                            <i class="fa-solid fa-certificate cert-icon"></i>
+                            <div class="cert-info">
+                                <span class="cert-name">MOS Word Expert</span>
+                                <span class="cert-issuer">Microsoft Office Specialist</span>
+                            </div>
+                        </div>
+                        <div class="cert-card">
+                            <i class="fa-solid fa-shield-halved cert-icon"></i>
+                            <div class="cert-info">
+                                <span class="cert-name">MOS Associate</span>
+                                <span class="cert-issuer">Earned through Word, Excel & PPT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="section-title">Music Dashboard</div>
+                    <div class="widget-card music-widget-content">
+                        <div class="music-player-simulation">
+                            <span class="now-playing-label">Now Playing</span>
+                            <div class="now-playing-track-info">
+                                <div class="spotify-vinyl" id="spotify-vinyl"></div>
+                                <div class="track-details">
+                                    <span class="track-title" id="now-playing-title">Starboy</span>
+                                    <span class="track-artist" id="now-playing-artist">The Weeknd</span>
+                                </div>
+                            </div>
+                            <div class="player-controls">
+                                <i class="fa-solid fa-backward-step" id="music-prev-btn"></i>
+                                <i class="fa-solid fa-circle-pause" id="music-play-btn"></i>
+                                <i class="fa-solid fa-forward-step" id="music-next-btn"></i>
+                            </div>
+                        </div>
+                        <div class="music-favorites-list">
+                            <span class="now-playing-label">Favorite Artists</span>
+                            <div class="fav-music-item">
+                                <span>The Weeknd</span>
+                                <span style="color:var(--accent-green)">82% Match</span>
+                            </div>
+                            <div class="fav-music-item">
+                                <span>Travis Scott</span>
+                                <span style="color:var(--accent-green)">75% Match</span>
+                            </div>
+                            <div class="fav-music-item">
+                                <span>Daft Punk</span>
+                                <span style="color:var(--accent-green)">70% Match</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Favorite Quotes Widget -->
+            <section id="quotes-section">
+                <div class="section-title">Favorite Quotes</div>
+                <div class="widget-card quotes-widget-container">
+                    <div class="quote-text" id="quote-text">"The best way to predict the future is to invent it."</div>
+                    <div class="quote-author" id="quote-author">— Alan Kay</div>
+                </div>
+            </section>
+
+            <!-- Photo Gallery Widget -->
+            <section id="gallery-section">
+                <div class="section-title">Photo Gallery</div>
+                <div class="widget-card gallery-grid">
+                    <div class="gallery-item">
+                        <div class="gallery-item-placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            <span>FTC Robotics Event</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-item-placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            <span>DECA Competition</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-item-placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            <span>Science Olympiad Team</span>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <div class="gallery-item-placeholder">
+                            <i class="fa-regular fa-image"></i>
+                            <span>Hackathon Project Showcase</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive World Map Widget -->
+            <section id="map-section">
+                <div class="section-title">Interactive Visited Map</div>
+                <div class="widget-card map-widget-container">
+                    <svg class="world-map-svg" id="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Simple Vector Outline of World Continents -->
+                        <path d="M150,110 L190,95 L220,120 L280,120 L300,160 L240,240 L160,250 L140,180 Z" fill="#2d2d2d" stroke="#444" stroke-width="1.5" /> <!-- North America -->
+                        <path d="M220,240 L280,260 L310,320 L270,410 L230,350 L200,280 Z" fill="#2d2d2d" stroke="#444" stroke-width="1.5" /> <!-- South America -->
+                        <path d="M350,90 L400,80 L440,90 L460,110 L440,150 L380,140 Z" fill="#2d2d2d" stroke="#444" stroke-width="1.5" /> <!-- Europe -->
+                        <path d="M480,90 L580,70 L720,80 L840,120 L800,240 L600,220 L480,150 Z" fill="#2d2d2d" stroke="#444" stroke-width="1.5" /> <!-- Asia -->
+                        <path d="M380,160 L440,160 L490,200 L470,280 L420,330 L380,250 L360,190 Z" fill="#2d2d2d" stroke="#444" stroke-width="1.5" /> <!-- Africa -->
+                        <path d="M720,260 L800,280 L820,340 L740,350 L710,300 Z" fill="#2d2d2d" stroke="#444" stroke-width="1.5" /> <!-- Australia -->
+                        <path d="M330,60 L360,50 L380,65 Z" fill="#202020" stroke="#444" stroke-width="1" /> <!-- Iceland -->
+                        <path d="M740,150 L760,165 L755,200 L735,170 Z" fill="#202020" stroke="#444" stroke-width="1" /> <!-- Japan Island -->
+                        <path d="M360,85 L372,90 L370,110 Z" fill="#202020" stroke="#444" stroke-width="1" /> <!-- UK Island -->
+                    </svg>
+                    <div class="map-tooltip" id="map-tooltip">
+                        <div class="map-tooltip-title">City</div>
+                        <div class="map-tooltip-desc">Description</div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 
+    <!-- Lightbox Overlay -->
+    <div class="lightbox-overlay" id="lightbox-overlay">
+        <div id="lightbox-close-btn" style="position:absolute;top:20px;right:20px;font-size:30px;color:#fff;cursor:pointer;">×</div>
+        <div class="lightbox-content" id="lightbox-placeholder-content"></div>
+    </div>
+
+    <!-- Mobile Notice Dialog -->
     <div id="mobile-notice" class="mobile-notice" style="display:none">
         <div class="mobile-notice-content">
             <h2>Desktop Recommended</h2>
@@ -1146,9 +2219,956 @@
         </div>
     </div>
 
+    <!-- Inline Script Modules for Local File Execution Compatibility -->
     <script>
+        // ----------------------------------------------------
+        // GAMES SUITE (games.js code)
+        // ----------------------------------------------------
+        const GameSuite = {
+            activeGame: null,
+            keydownHandler: null,
+            animationFrameId: null,
+
+            initGameContainer(title, width, height) {
+                this.stopCurrentGame();
+
+                const terminal = document.getElementById('terminal');
+                const container = document.createElement('div');
+                container.className = 'game-container';
+                container.id = 'game-screen';
+                container.innerHTML = `
+                    <div class="game-header">
+                        <span>🎮 Terminal Games: ${title}</span>
+                        <button class="game-btn" onclick="GameSuite.stopCurrentGame()" style="background:var(--accent-red);color:#fff;padding:4px 10px;font-size:11px;">Quit (ESC)</button>
+                    </div>
+                    <div class="game-canvas-wrapper">
+                        <canvas class="game-canvas" id="game-canvas" width="${width}" height="${height}"></canvas>
+                        <div class="game-overlay" id="game-overlay">
+                            <h2 id="overlay-title">Press Start</h2>
+                            <p id="overlay-subtitle">Use keyboard controls to play</p>
+                            <button class="game-btn" id="start-game-btn">Start Game</button>
+                        </div>
+                    </div>
+                `;
+
+                terminal.appendChild(container);
+                document.getElementById('output-container').style.opacity = '0';
+                this.activeGame = title.toLowerCase();
+
+                this.keydownHandler = (e) => {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        this.stopCurrentGame();
+                    }
+                };
+                window.addEventListener('keydown', this.keydownHandler);
+            },
+
+            stopCurrentGame() {
+                if (this.animationFrameId) {
+                    cancelAnimationFrame(this.animationFrameId);
+                    this.animationFrameId = null;
+                }
+
+                if (this.keydownHandler) {
+                    window.removeEventListener('keydown', this.keydownHandler);
+                    this.keydownHandler = null;
+                }
+
+                const screen = document.getElementById('game-screen');
+                if (screen) screen.remove();
+
+                document.getElementById('output-container').style.opacity = '1';
+                this.activeGame = null;
+
+                setTimeout(() => {
+                    const input = document.getElementById('input');
+                    if (input) input.focus();
+                }, 50);
+            },
+
+            startSnake() {
+                this.initGameContainer('Snake', 400, 400);
+                const canvas = document.getElementById('game-canvas');
+                const ctx = canvas.getContext('2d');
+                const overlay = document.getElementById('game-overlay');
+                const overlayTitle = document.getElementById('overlay-title');
+                const overlaySubtitle = document.getElementById('overlay-subtitle');
+                const startBtn = document.getElementById('start-game-btn');
+
+                const gridSize = 20;
+                const tileCount = canvas.width / gridSize;
+                
+                let snake = [];
+                let food = { x: 5, y: 5 };
+                let dx = gridSize;
+                let dy = 0;
+                let score = 0;
+                let gameInterval = null;
+                let isGameOver = false;
+
+                const initSnake = () => {
+                    snake = [
+                        { x: gridSize * 5, y: gridSize * 5 },
+                        { x: gridSize * 4, y: gridSize * 5 },
+                        { x: gridSize * 3, y: gridSize * 5 }
+                    ];
+                    dx = gridSize;
+                    dy = 0;
+                    score = 0;
+                    isGameOver = false;
+                    spawnFood();
+                };
+
+                const spawnFood = () => {
+                    food.x = Math.floor(Math.random() * tileCount) * gridSize;
+                    food.y = Math.floor(Math.random() * tileCount) * gridSize;
+                    for (let part of snake) {
+                        if (part.x === food.x && part.y === food.y) {
+                            spawnFood();
+                            break;
+                        }
+                    }
+                };
+
+                const gameLoop = () => {
+                    if (isGameOver) {
+                        overlayTitle.textContent = "GAME OVER";
+                        overlaySubtitle.textContent = `Final Score: ${score}`;
+                        startBtn.textContent = "Restart";
+                        overlay.style.display = 'flex';
+                        clearInterval(gameInterval);
+                        return;
+                    }
+
+                    const head = { x: snake[0].x + dx, y: snake[0].y + dy };
+                    
+                    if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+                        isGameOver = true;
+                    }
+
+                    for (let part of snake) {
+                        if (part.x === head.x && part.y === head.y) {
+                            isGameOver = true;
+                        }
+                    }
+
+                    if (!isGameOver) {
+                        snake.unshift(head);
+                        if (head.x === food.x && head.y === food.y) {
+                            score += 10;
+                            spawnFood();
+                        } else {
+                            snake.pop();
+                        }
+                    }
+
+                    ctx.fillStyle = '#000';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    snake.forEach((part, index) => {
+                        ctx.fillStyle = index === 0 ? 'var(--accent-cyan)' : 'var(--accent-green)';
+                        ctx.strokeStyle = '#000';
+                        ctx.fillRect(part.x, part.y, gridSize - 1, gridSize - 1);
+                        ctx.strokeRect(part.x, part.y, gridSize - 1, gridSize - 1);
+                    });
+
+                    ctx.fillStyle = 'var(--accent-red)';
+                    ctx.fillRect(food.x, food.y, gridSize - 1, gridSize - 1);
+
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '14px monospace';
+                    ctx.fillText(`Score: ${score}`, 10, 20);
+                };
+
+                const keyHandler = (e) => {
+                    switch (e.key) {
+                        case 'ArrowUp':
+                        case 'w':
+                        case 'W':
+                            if (dy === 0) { dx = 0; dy = -gridSize; }
+                            e.preventDefault();
+                            break;
+                        case 'ArrowDown':
+                        case 's':
+                        case 'S':
+                            if (dy === 0) { dx = 0; dy = gridSize; }
+                            e.preventDefault();
+                            break;
+                        case 'ArrowLeft':
+                        case 'a':
+                        case 'A':
+                            if (dx === 0) { dx = -gridSize; dy = 0; }
+                            e.preventDefault();
+                            break;
+                        case 'ArrowRight':
+                        case 'd':
+                        case 'D':
+                            if (dx === 0) { dx = gridSize; dy = 0; }
+                            e.preventDefault();
+                            break;
+                    }
+                };
+
+                window.addEventListener('keydown', keyHandler);
+                const prevQuit = this.stopCurrentGame.bind(this);
+                this.stopCurrentGame = () => {
+                    clearInterval(gameInterval);
+                    window.removeEventListener('keydown', keyHandler);
+                    prevQuit();
+                };
+
+                startBtn.onclick = () => {
+                    overlay.style.display = 'none';
+                    initSnake();
+                    if (gameInterval) clearInterval(gameInterval);
+                    gameInterval = setInterval(gameLoop, 100);
+                };
+            },
+
+            startTetris() {
+                this.initGameContainer('Tetris', 240, 400);
+                const canvas = document.getElementById('game-canvas');
+                const ctx = canvas.getContext('2d');
+                const overlay = document.getElementById('game-overlay');
+                const overlayTitle = document.getElementById('overlay-title');
+                const overlaySubtitle = document.getElementById('overlay-subtitle');
+                const startBtn = document.getElementById('start-game-btn');
+
+                const COLS = 12;
+                const ROWS = 20;
+                const BLOCK_SIZE = 20;
+
+                let board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+                let score = 0;
+                let gameInterval = null;
+                let isGameOver = false;
+
+                const SHAPES = [
+                    [],
+                    [[1, 1, 1, 1]],
+                    [[1, 1, 1], [0, 1, 0]],
+                    [[1, 1, 1], [1, 0, 0]],
+                    [[1, 1, 1], [0, 0, 1]],
+                    [[1, 1], [1, 1]],
+                    [[1, 1, 0], [0, 1, 1]],
+                    [[0, 1, 1], [1, 1, 0]]
+                ];
+
+                const COLORS = [
+                    '#000',
+                    'var(--accent-cyan)',
+                    'var(--accent-purple)',
+                    'var(--accent-yellow)',
+                    '#ff79c6',
+                    '#ffb86c',
+                    'var(--accent-red)',
+                    'var(--accent-green)'
+                ];
+
+                let currentPiece = { matrix: [], x: 0, y: 0, type: 0 };
+
+                const createPiece = () => {
+                    const type = Math.floor(Math.random() * 7) + 1;
+                    const matrix = SHAPES[type];
+                    return {
+                        matrix,
+                        x: Math.floor((COLS - matrix[0].length) / 2),
+                        y: 0,
+                        type
+                    };
+                };
+
+                const drawMatrix = (matrix, offset, type) => {
+                    matrix.forEach((row, y) => {
+                        row.forEach((value, x) => {
+                            if (value !== 0) {
+                                ctx.fillStyle = COLORS[type || value];
+                                ctx.fillRect((x + offset.x) * BLOCK_SIZE, (y + offset.y) * BLOCK_SIZE, BLOCK_SIZE - 1, BLOCK_SIZE - 1);
+                            }
+                        });
+                    });
+                };
+
+                const collide = (b, p) => {
+                    const m = p.matrix;
+                    for (let y = 0; y < m.length; ++y) {
+                        for (let x = 0; x < m[y].length; ++x) {
+                            if (m[y][x] !== 0 && (b[y + p.y] && b[y + p.y][x + p.x]) !== 0) {
+                                return true;
+                            }
+                        }
+                    }
+                    return false;
+                };
+
+                const merge = (b, p) => {
+                    p.matrix.forEach((row, y) => {
+                        row.forEach((value, x) => {
+                            if (value !== 0) {
+                                b[y + p.y][x + p.x] = p.type;
+                            }
+                        });
+                    });
+                };
+
+                const rotate = (matrix) => {
+                    return matrix[0].map((_, i) => matrix.map(row => row[i]).reverse());
+                };
+
+                const playerRotate = () => {
+                    const pos = currentPiece.x;
+                    let offset = 1;
+                    currentPiece.matrix = rotate(currentPiece.matrix);
+                    while (collide(board, currentPiece)) {
+                        currentPiece.x += offset;
+                        offset = -(offset + (offset > 0 ? 1 : -1));
+                        if (offset > currentPiece.matrix[0].length) {
+                            currentPiece.matrix = rotate(rotate(rotate(currentPiece.matrix)));
+                            currentPiece.x = pos;
+                            return;
+                        }
+                    }
+                };
+
+                const sweep = () => {
+                    let rowCount = 1;
+                    outer: for (let y = board.length - 1; y > 0; --y) {
+                        for (let x = 0; x < board[y].length; ++x) {
+                            if (board[y][x] === 0) {
+                                continue outer;
+                            }
+                        }
+                        const row = board.splice(y, 1)[0].fill(0);
+                        board.unshift(row);
+                        ++y;
+                        score += rowCount * 10;
+                        rowCount *= 2;
+                    }
+                };
+
+                const playerDrop = () => {
+                    currentPiece.y++;
+                    if (collide(board, currentPiece)) {
+                        currentPiece.y--;
+                        merge(board, currentPiece);
+                        sweep();
+                        currentPiece = createPiece();
+                        if (collide(board, currentPiece)) {
+                            isGameOver = true;
+                        }
+                    }
+                };
+
+                const draw = () => {
+                    ctx.fillStyle = '#000';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    drawMatrix(board, { x: 0, y: 0 });
+                    drawMatrix(currentPiece.matrix, { x: currentPiece.x, y: currentPiece.y }, currentPiece.type);
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '12px monospace';
+                    ctx.fillText(`Score: ${score}`, 10, 20);
+                };
+
+                const gameLoop = () => {
+                    if (isGameOver) {
+                        overlayTitle.textContent = "GAME OVER";
+                        overlaySubtitle.textContent = `Score: ${score}`;
+                        startBtn.textContent = "Restart";
+                        overlay.style.display = 'flex';
+                        clearInterval(gameInterval);
+                        return;
+                    }
+                    playerDrop();
+                    draw();
+                };
+
+                const keyHandler = (e) => {
+                    if (isGameOver) return;
+                    if (e.key === 'ArrowLeft' || e.key === 'a') {
+                        currentPiece.x--;
+                        if (collide(board, currentPiece)) currentPiece.x++;
+                        draw();
+                        e.preventDefault();
+                    } else if (e.key === 'ArrowRight' || e.key === 'd') {
+                        currentPiece.x++;
+                        if (collide(board, currentPiece)) currentPiece.x--;
+                        draw();
+                        e.preventDefault();
+                    } else if (e.key === 'ArrowDown' || e.key === 's') {
+                        playerDrop();
+                        draw();
+                        e.preventDefault();
+                    } else if (e.key === 'ArrowUp' || e.key === 'w') {
+                        playerRotate();
+                        draw();
+                        e.preventDefault();
+                    }
+                };
+
+                window.addEventListener('keydown', keyHandler);
+                const prevQuit = this.stopCurrentGame.bind(this);
+                this.stopCurrentGame = () => {
+                    clearInterval(gameInterval);
+                    window.removeEventListener('keydown', keyHandler);
+                    prevQuit();
+                };
+
+                startBtn.onclick = () => {
+                    overlay.style.display = 'none';
+                    board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+                    score = 0;
+                    isGameOver = false;
+                    currentPiece = createPiece();
+                    draw();
+                    if (gameInterval) clearInterval(gameInterval);
+                    gameInterval = setInterval(gameLoop, 600);
+                };
+            },
+
+            startPong() {
+                this.initGameContainer('Pong', 500, 300);
+                const canvas = document.getElementById('game-canvas');
+                const ctx = canvas.getContext('2d');
+                const overlay = document.getElementById('game-overlay');
+                const overlayTitle = document.getElementById('overlay-title');
+                const overlaySubtitle = document.getElementById('overlay-subtitle');
+                const startBtn = document.getElementById('start-game-btn');
+
+                const paddleWidth = 10;
+                const paddleHeight = 60;
+                let p1 = { x: 10, y: canvas.height / 2 - paddleHeight / 2, score: 0 };
+                let p2 = { x: canvas.width - 20, y: canvas.height / 2 - paddleHeight / 2, score: 0 };
+                let ball = { x: canvas.width / 2, y: canvas.height / 2, vx: 3, vy: 2, radius: 6 };
+
+                let p1Move = 0;
+                let gameLoopId = null;
+                let isGameOver = false;
+
+                const initPong = () => {
+                    p1.score = 0;
+                    p2.score = 0;
+                    isGameOver = false;
+                    resetBall();
+                };
+
+                const resetBall = () => {
+                    ball.x = canvas.width / 2;
+                    ball.y = canvas.height / 2;
+                    ball.vx = (Math.random() > 0.5 ? 3 : -3);
+                    ball.vy = (Math.random() > 0.5 ? 2 : -2);
+                };
+
+                const update = () => {
+                    if (isGameOver) return;
+
+                    p1.y += p1Move * 5;
+                    if (p1.y < 0) p1.y = 0;
+                    if (p1.y > canvas.height - paddleHeight) p1.y = canvas.height - paddleHeight;
+
+                    const aiCenter = p2.y + paddleHeight / 2;
+                    if (aiCenter < ball.y - 10) {
+                        p2.y += 3.5;
+                    } else if (aiCenter > ball.y + 10) {
+                        p2.y -= 3.5;
+                    }
+                    if (p2.y < 0) p2.y = 0;
+                    if (p2.y > canvas.height - paddleHeight) p2.y = canvas.height - paddleHeight;
+
+                    ball.x += ball.vx;
+                    ball.y += ball.vy;
+
+                    if (ball.y - ball.radius < 0 || ball.y + ball.radius > canvas.height) {
+                        ball.vy = -ball.vy;
+                    }
+
+                    if (ball.x - ball.radius < p1.x + paddleWidth && ball.y > p1.y && ball.y < p1.y + paddleHeight) {
+                        ball.vx = -ball.vx;
+                        ball.vy += (ball.y - (p1.y + paddleHeight / 2)) * 0.1;
+                        ball.x = p1.x + paddleWidth + ball.radius;
+                    }
+
+                    if (ball.x + ball.radius > p2.x && ball.y > p2.y && ball.y < p2.y + paddleHeight) {
+                        ball.vx = -ball.vx;
+                        ball.vy += (ball.y - (p2.y + paddleHeight / 2)) * 0.1;
+                        ball.x = p2.x - ball.radius;
+                    }
+
+                    if (ball.x < 0) {
+                        p2.score++;
+                        if (p2.score >= 5) {
+                            isGameOver = true;
+                        } else {
+                            resetBall();
+                        }
+                    } else if (ball.x > canvas.width) {
+                        p1.score++;
+                        if (p1.score >= 5) {
+                            isGameOver = true;
+                        } else {
+                            resetBall();
+                        }
+                    }
+                };
+
+                const draw = () => {
+                    ctx.fillStyle = '#000';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+                    ctx.setLineDash([5, 15]);
+                    ctx.beginPath();
+                    ctx.moveTo(canvas.width / 2, 0);
+                    ctx.lineTo(canvas.width / 2, canvas.height);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = 'var(--accent-cyan)';
+                    ctx.fillRect(p1.x, p1.y, paddleWidth, paddleHeight);
+
+                    ctx.fillStyle = 'var(--accent-red)';
+                    ctx.fillRect(p2.x, p2.y, paddleWidth, paddleHeight);
+
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath();
+                    ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.font = '24px monospace';
+                    ctx.fillText(p1.score, canvas.width / 4, 30);
+                    ctx.fillText(p2.score, 3 * canvas.width / 4, 30);
+                };
+
+                const gameLoop = () => {
+                    update();
+                    draw();
+                    if (isGameOver) {
+                        overlayTitle.textContent = p1.score >= 5 ? "YOU WIN!" : "AI WINS!";
+                        overlaySubtitle.textContent = `Score: ${p1.score} - ${p2.score}`;
+                        startBtn.textContent = "Play Again";
+                        overlay.style.display = 'flex';
+                        cancelAnimationFrame(gameLoopId);
+                    } else {
+                        gameLoopId = requestAnimationFrame(gameLoop);
+                    }
+                };
+
+                const keyHandler = (e) => {
+                    if (e.key === 'ArrowUp' || e.key === 'w') {
+                        p1Move = -1;
+                        e.preventDefault();
+                    } else if (e.key === 'ArrowDown' || e.key === 's') {
+                        p1Move = 1;
+                        e.preventDefault();
+                    }
+                };
+
+                const keyReleaseHandler = (e) => {
+                    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'ArrowDown' || e.key === 's') {
+                        p1Move = 0;
+                    }
+                };
+
+                window.addEventListener('keydown', keyHandler);
+                window.addEventListener('keyup', keyReleaseHandler);
+                const prevQuit = this.stopCurrentGame.bind(this);
+                this.stopCurrentGame = () => {
+                    cancelAnimationFrame(gameLoopId);
+                    window.removeEventListener('keydown', keyHandler);
+                    window.removeEventListener('keyup', keyReleaseHandler);
+                    prevQuit();
+                };
+
+                startBtn.onclick = () => {
+                    overlay.style.display = 'none';
+                    initPong();
+                    if (gameLoopId) cancelAnimationFrame(gameLoopId);
+                    gameLoopId = requestAnimationFrame(gameLoop);
+                };
+            }
+        };
+        window.GameSuite = GameSuite;
+
+
+        // ----------------------------------------------------
+        // TERMINAL EMULATOR CORE (terminal.js code)
+        // ----------------------------------------------------
+        class AudioSynthesizer {
+            constructor() {
+                this.ctx = null;
+                this.enabled = false;
+            }
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+            playClick(isEnter = false) {
+                if (!this.enabled) return;
+                this.init();
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                const now = this.ctx.currentTime;
+                if (isEnter) {
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.exponentialRampToValueAtTime(80, now + 0.12);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                } else {
+                    osc.frequency.setValueAtTime(800 + Math.random() * 400, now);
+                    osc.frequency.exponentialRampToValueAtTime(300, now + 0.04);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
+                    osc.start(now);
+                    osc.stop(now + 0.04);
+                }
+            }
+        }
+
+        const terminalAudio = new AudioSynthesizer();
+
+        const SessionHistory = {
+            list: [],
+            index: -1,
+            add(cmd) {
+                if (cmd.trim() !== '') this.list.push(cmd);
+                this.resetIndex();
+            },
+            resetIndex() {
+                this.index = this.list.length;
+            },
+            getPrevious() {
+                if (this.list.length === 0) return null;
+                if (this.index > 0) this.index--;
+                return this.list[this.index];
+            },
+            getNext() {
+                if (this.list.length === 0) return null;
+                if (this.index < this.list.length - 1) {
+                    this.index++;
+                    return this.list[this.index];
+                } else {
+                    this.index = this.list.length;
+                    return '';
+                }
+            }
+        };
+
+        const MatrixRain = {
+            canvas: null,
+            ctx: null,
+            interval: null,
+            columns: [],
+            fontSize: 14,
+            chars: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZアイウエオカキクケコサシスセソタチツテト".split(""),
+            active: false,
+            start() {
+                this.canvas = document.getElementById('matrix-canvas');
+                if (!this.canvas) return;
+                this.ctx = this.canvas.getContext('2d');
+                this.canvas.style.display = 'block';
+                this.active = true;
+                this.resize();
+                window.addEventListener('resize', this.resize.bind(this));
+                const draw = () => {
+                    this.ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                    this.ctx.fillStyle = '#0f0';
+                    this.ctx.font = this.fontSize + 'px monospace';
+                    for (let i = 0; i < this.columns.length; i++) {
+                        const char = this.chars[Math.floor(Math.random() * this.chars.length)];
+                        this.ctx.fillText(char, i * this.fontSize, this.columns[i] * this.fontSize);
+                        if (this.columns[i] * this.fontSize > this.canvas.height && Math.random() > 0.975) {
+                            this.columns[i] = 0;
+                        }
+                        this.columns[i]++;
+                    }
+                };
+                this.interval = setInterval(draw, 33);
+            },
+            stop() {
+                if (this.interval) clearInterval(this.interval);
+                if (this.canvas) this.canvas.style.display = 'none';
+                this.active = false;
+            },
+            resize() {
+                if (!this.canvas) return;
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+                const cols = Math.floor(this.canvas.width / this.fontSize);
+                this.columns = [];
+                for (let i = 0; i < cols; i++) {
+                    this.columns[i] = Math.random() * -100;
+                }
+            }
+        };
+
+        const ThemeManager = {
+            current: 'default',
+            themes: ['default', 'dracula', 'nord', 'catppuccin', 'synthwave', 'matrix'],
+            setTheme(name) {
+                if (!this.themes.includes(name)) return false;
+                document.body.classList.remove(...this.themes.map(t => 'theme-' + t));
+                if (name !== 'default') document.body.classList.add('theme-' + name);
+                this.current = name;
+                localStorage.setItem('portfolio-theme', name);
+                if (name === 'matrix') {
+                    MatrixRain.start();
+                } else {
+                    MatrixRain.stop();
+                }
+                return true;
+            },
+            load() {
+                const saved = localStorage.getItem('portfolio-theme');
+                if (saved && this.themes.includes(saved)) {
+                    this.setTheme(saved);
+                }
+            }
+        };
+
+        const NanoEditor = {
+            active: false,
+            filename: 'filename.txt',
+            open(filename) {
+                this.filename = filename || 'untitled.txt';
+                this.active = true;
+                const container = document.createElement('div');
+                container.className = 'nano-container';
+                container.id = 'nano-editor';
+                container.innerHTML = `
+                    <div class="nano-header">
+                        <span>UW-NANO 5.4</span>
+                        <span>File: ${this.filename}</span>
+                        <span>Modified</span>
+                    </div>
+                    <textarea class="nano-textarea" id="nano-text" autofocus spellcheck="false"></textarea>
+                    <div class="nano-footer">
+                        <div class="nano-shortcut"><span class="nano-key">^G</span> Get Help</div>
+                        <div class="nano-shortcut"><span class="nano-key">^O</span> Write Out</div>
+                        <div class="nano-shortcut"><span class="nano-key">^R</span> Read File</div>
+                        <div class="nano-shortcut"><span class="nano-key">^Y</span> Prev Pg</div>
+                        <div class="nano-shortcut"><span class="nano-key">^K</span> Cut Text</div>
+                        <div class="nano-shortcut"><span class="nano-key">^C</span> Cur Pos</div>
+                        <div class="nano-shortcut"><span class="nano-key">^X</span> Exit</div>
+                        <div class="nano-shortcut"><span class="nano-key">^R</span> Justify</div>
+                        <div class="nano-shortcut"><span class="nano-key">^W</span> Where Is</div>
+                        <div class="nano-shortcut"><span class="nano-key">^V</span> Next Pg</div>
+                        <div class="nano-shortcut"><span class="nano-key">^U</span> Uncut Text</div>
+                        <div class="nano-shortcut"><span class="nano-key">^T</span> To Spell</div>
+                    </div>
+                `;
+                document.getElementById('terminal').appendChild(container);
+                document.getElementById('output-container').style.opacity = '0';
+                document.getElementById('nano-text').focus();
+
+                this.keydownHandler = (e) => {
+                    if (e.ctrlKey) {
+                        const key = e.key.toLowerCase();
+                        if (key === 'x') {
+                            e.preventDefault();
+                            this.close();
+                        } else if (key === 'o') {
+                            e.preventDefault();
+                            alert(`NANO mock writeout: Saved buffer to ${this.filename}`);
+                        } else if (key === 'k') {
+                            e.preventDefault();
+                            document.getElementById('nano-text').value = '';
+                        } else if (key === 'w') {
+                            e.preventDefault();
+                            const term = prompt("Search for:");
+                            if (term) alert(`Mock search: "${term}" not found`);
+                        }
+                    }
+                };
+                window.addEventListener('keydown', this.keydownHandler);
+            },
+            close() {
+                this.active = false;
+                window.removeEventListener('keydown', this.keydownHandler);
+                document.getElementById('nano-editor')?.remove();
+                document.getElementById('output-container').style.opacity = '1';
+                setTimeout(() => document.getElementById('input')?.focus(), 50);
+            }
+        };
+
+        const AsciiArt = {
+            presets: {
+                robot: `
+      HH  HH
+    __HH__HH__
+   [          ]
+   [  O    O  ]
+   [    __    ]
+   [__________]
+     ||    ||
+    =============`,
+                cat: `
+   /\\_/\\
+  ( o.o )
+   > ^ <
+  (  |  )
+  (__|__)`,
+                computer: `
+   _____________________
+  |  _________________  |
+  | |                 | |
+  | |   gaurav@zsh    | |
+  | |                 | |
+  | |_________________| |
+  |_____________________|
+    |                 |
+  =====================`,
+                keyboard: `
+  ___________________________________
+ [ ESC |  1  |  2  |  3  |  4  |  5  ]
+ [ TAB |  Q  |  W  |  E  |  R  |  T  ]
+ [ CTRL|  A  |  S  |  D  |  F  |  G  ]
+ [SHIFT|  Z  |  X  |  C  |  V  |  B  ]
+ [=====|___________SPACE_________|===]`,
+                github: `
+       .---.
+      /     \\
+      \\_.._/
+      /  o o \\
+     (   \\_/  )
+      \\      /
+      /      \\
+     (  /||\\  )
+   __ \\/ || \\/__`,
+                skull: `
+     .-'""'-.
+    / #      \\
+   | #        |
+    \\  \\___/  /
+     \\_ '---' _/
+       '-----'`
+            },
+            font: {
+                'A': [" ### ", "#   #", "#####", "#   #", "#   #"],
+                'B': ["#### ", "#   #", "#### ", "#   #", "#### "],
+                'C': [" ####", "#    ", "#    ", "#    ", " ####"],
+                'D': ["#### ", "#   #", "#   #", "#   #", "#### "],
+                'E': ["#####", "#    ", "#### ", "#    ", "#####"],
+                'F': ["#####", "#    ", "#### ", "#    ", "#    "],
+                'G': [" ####", "#    ", "#  ##", "#   #", " ####"],
+                'H': ["#   #", "#   #", "#####", "#   #", "#   #"],
+                'I': [" ### ", "  #  ", "  #  ", "  #  ", " ### "],
+                'J': ["  ###", "    #", "    #", "#   #", " ### "],
+                'K': ["#  # ", "# #  ", "##   ", "# #  ", "#  # "],
+                'L': ["#    ", "#    ", "#    ", "#    ", "#####"],
+                'M': ["#   #", "## ##", "# # #", "#   #", "#   #"],
+                'N': ["#   #", "##  #", "# # #", "#  ##", "#   #"],
+                'O': [" ### ", "#   #", "#   #", "#   #", " ### "],
+                'P': ["#### ", "#   #", "#### ", "#    ", "#    "],
+                'Q': [" ### ", "#   #", "#   #", "#  # ", " ## #"],
+                'R': ["#### ", "#   #", "#### ", "# #  ", "#  # "],
+                'S': [" ####", "#    ", " ### ", "    #", "#### "],
+                'T': ["#####", "  #  ", "  #  ", "  #  ", "  #  "],
+                'U': ["#   #", "#   #", "#   #", "#   #", " ### "],
+                'V': ["#   #", "#   #", "#   #", " # # ", "  #  "],
+                'W': ["#   #", "#   #", "# # #", "## ##", "#   #"],
+                'X': ["#   #", " # # ", "  #  ", " # # ", "#   #"],
+                'Y': ["#   #", " # # ", "  #  ", "  #  ", "  #  "],
+                'Z': ["#####", "   # ", "  #  ", " #   ", "#####"],
+                ' ': ["     ", "     ", "     ", "     ", "     "],
+                '1': ["  #  ", " ##  ", "  #  ", "  #  ", " ### "],
+                '2': [" ### ", "#   #", "  ## ", " #   ", "#####"],
+                '3': ["#### ", "    #", " ### ", "    #", "#### "],
+                '4': ["#  # ", "#  # ", "#####", "   # ", "   # "],
+                '5': ["#####", "#    ", "#### ", "    #", "#### "],
+                '6': [" ####", "#    ", "#### ", "#   #", " ####"],
+                '7': ["#####", "   # ", "  #  ", " #   ", "#    "],
+                '8': [" ### ", "#   #", " ### ", "#   #", " ### "],
+                '9': [" ### ", "#   #", " ####", "    #", " ### "]
+            },
+            renderText(text) {
+                const cleanText = text.toUpperCase();
+                let result = ["", "", "", "", ""];
+                for (let i = 0; i < cleanText.length; i++) {
+                    const char = cleanText[i];
+                    const matrix = this.font[char] || this.font[' '];
+                    for (let line = 0; line < 5; line++) {
+                        result[line] += matrix[line] + "  ";
+                    }
+                }
+                return result.join("\n");
+            }
+        };
+
+        const CrtMode = {
+            active: false,
+            toggle(state) {
+                const overlay = document.getElementById('crt-overlay');
+                if (!overlay) return;
+                if (state === 'on') {
+                    overlay.classList.add('active');
+                    document.body.classList.add('crt-active');
+                    this.active = true;
+                } else if (state === 'off') {
+                    overlay.classList.remove('active');
+                    document.body.classList.remove('crt-active');
+                    this.active = false;
+                }
+            }
+        };
+
+        const EasterEggs = {
+            'sudo hire gaurav': `
+        <span style="color:var(--accent-cyan)">Access Granted.</span><br><br>
+        <span style="color:var(--accent-yellow)">Hiring Gaurav Bondalapati...</span><br><br>
+        <span style="color:var(--accent-green)">██████████ 100%</span><br><br>
+        <span style="color:var(--accent-green)">Success. Let's build something awesome together!</span>`,
+            'sudo rm -rf /': `
+        <span style="color:var(--accent-red)">Permission denied.</span><br>
+        <span>Nice try, hacker. Core systems protected.</span>`,
+            'coffee': `
+        <span style="color:var(--accent-red)">Error:</span><br>
+        <span>Coffee machine not found. No caffeine detected on current workspace.</span>`,
+            '42': `
+        <span style="color:var(--accent-yellow)">The Answer to the Ultimate Question of Life, the Universe, and Everything.</span><br>
+        <span style="color:var(--text-muted)">"Don't Panic." - Hitchhiker's Guide to the Galaxy</span>`,
+            'hello': `<span>Hello, guest user! How is your day going? Type 'help' to see what you can do.</span>`,
+            'secret': `<span style="color:var(--accent-purple)">Easter Egg unlocked! Here's a secret quote:</span><br><br>
+        <span style="color:var(--accent-cyan)">"The only way to do great work is to love what you do." - Steve Jobs</span>`,
+            'joke': `<span>Why do programmers wear glasses? Because they can't C#!</span>`,
+            'hack': `<span style="color:var(--accent-green)">Decryption ongoing... Bypassing primary mainframe... Access Denied: Gaurav is too secure.</span>`,
+            'doom': `<span style="color:var(--accent-red)">E1M1: Hangar</span><br><span>It is too dark in here to run DOOM. Try 'pong' or 'snake' instead.</span>`,
+            'weather': `<span>Weather in Austin, TX: Sunny & 98°F (37°C)</span>`,
+            'gravity': `<span style="color:var(--accent-cyan)">Antigravity activated. Components floating...</span>`,
+            'neofetch': `
+        <span style="color:var(--accent-cyan)">gaurav@Gauravs-MacBook-Pro</span><br>
+        <span style="color:var(--text-muted)">---------------------</span><br>
+        <span>OS: Austin HighSchool OS 2026</span><br>
+        <span>Host: MacBook Pro M3 Max</span><br>
+        <span>Kernel: Zsh Custom</span><br>
+        <span>Uptime: 2 days</span><br>
+        <span>CPU: Apple M3 Max</span><br>
+        <span>Memory: 36GB</span>`,
+            'pwd': `<span>/Users/gauravbondalapati/portfolio</span>`,
+            'ls': `<span>index.html    index.css    terminal.js    games.js    widgets.js    background.jpeg    icon.png</span>`,
+            'cat': `<span style="color:var(--accent-red)">cat: command missing arguments. Use 'cat index.html' to crash browser.</span>`
+        };
+
+        const commands = {
+            whoami: "<span style='color:var(--text-secondary)'>My name is </span><span style='color:var(--accent-yellow)'>Gaurav Bondalapati</span>.<br><span style='color:var(--text-secondary)'>I'm a </span><span style='color:var(--accent-green)'>developer</span><span style='color:var(--text-secondary)'> from Austin, Texas specializing in Python, Java, and JavaScript.</span><br><br><span style='color:var(--text-muted)'>-></span> <span style='color:var(--text-secondary)'>Find out what I code in by running </span><span style='color:var(--accent-yellow)'>'skills'</span>",
+            skills: "<span style='color:var(--text-secondary)'>I'm skilled in:</span><br><br><span style='color:var(--accent-cyan)'>Python</span><br><span style='color:var(--accent-cyan)'>Java</span><br><span style='color:var(--accent-cyan)'>JavaScript</span><br><span style='color:var(--accent-cyan)'>HTML & CSS</span>",
+            github: "<a href='https://github.com/gauravbondalapati' target='_blank' class='modern-link'>My GitHub Profile</a>",
+            socials: "<a href='https://github.com/gauravbondalapati' target='_blank' class='modern-link'>GitHub Profile</a>",
+            projects: "<span style='color:var(--text-secondary)'>Working on open sourcing my projects</span><br><span style='color:var(--text-muted)'>-</span> <span style='color:var(--text-secondary)'>Keep an eye on my GitHub for updates</span><br><span style='color:var(--text-muted)'>-</span> <span style='color:var(--text-secondary)'>Various tools and applications in development</span>",
+            clear: "Clears the terminal screen",
+            cls: "Clears the terminal screen",
+            help: "Gives a list of available commands"
+        };
+
         let animationComplete = true;
-        let commandsran = [];
         let isDragging = false;
         let isResizing = false;
         let dragStartX, dragStartY, dragTranslateX = 0, dragTranslateY = 0, dragStartTransX, dragStartTransY;
@@ -1186,47 +3206,42 @@
 
             const describe = (ev) => {
                 switch (ev.type) {
-                    case 'PushEvent':
-                        return { icon: 'fa-code-commit', text: 'Pushed a commit' };
-                    case 'ReleaseEvent': {
-                        const tag = ev.payload.release && ev.payload.release.tag_name;
-                        return { icon: 'fa-tag', text: tag ? `Released ${escapeHtml(tag)}` : 'Published a release' };
-                    }
-                    case 'WatchEvent':
-                        return { icon: 'fa-star', text: 'Starred repo' };
-                    case 'ForkEvent':
-                        return { icon: 'fa-code-fork', text: 'Forked repo' };
-                    case 'CreateEvent': {
-                        const t = ev.payload.ref_type || 'repository';
-                        return { icon: 'fa-folder-plus', text: `Created ${escapeHtml(t)}` };
-                    }
-                    case 'PublicEvent':
-                        return { icon: 'fa-unlock', text: 'Open sourced repo' };
-                    case 'PullRequestEvent':
-                        return { icon: 'fa-code-pull-request', text: `${ev.payload.action === 'closed' ? 'Closed' : 'Opened'} pull request` };
-                    case 'IssuesEvent':
-                        return { icon: 'fa-circle-dot', text: `${ev.payload.action === 'closed' ? 'Closed' : 'Opened'} an issue` };
-                    case 'IssueCommentEvent':
-                        return { icon: 'fa-comment', text: 'Commented on an issue' };
-                    default:
-                        return null;
+                    case 'PushEvent': return { icon: 'fa-code-commit', text: 'Pushed a commit' };
+                    case 'ReleaseEvent': return { icon: 'fa-tag', text: ev.payload.release ? `Released ${escapeHtml(ev.payload.release.tag_name)}` : 'Published release' };
+                    case 'WatchEvent': return { icon: 'fa-star', text: 'Starred repo' };
+                    case 'ForkEvent': return { icon: 'fa-code-fork', text: 'Forked repo' };
+                    case 'CreateEvent': return { icon: 'fa-folder-plus', text: `Created ${escapeHtml(ev.payload.ref_type || 'repository')}` };
+                    case 'PublicEvent': return { icon: 'fa-unlock', text: 'Open sourced repo' };
+                    case 'PullRequestEvent': return { icon: 'fa-code-pull-request', text: `${ev.payload.action === 'closed' ? 'Closed' : 'Opened'} pull request` };
+                    case 'IssuesEvent': return { icon: 'fa-circle-dot', text: `${ev.payload.action === 'closed' ? 'Closed' : 'Opened'} an issue` };
+                    case 'IssueCommentEvent': return { icon: 'fa-comment', text: 'Commented on an issue' };
+                    default: return null;
                 }
             };
 
             fetch(`https://api.github.com/users/${GH_USER}`)
                 .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-                .then((u) => {
-                    if (statsEl) {
-                        statsEl.textContent = `${u.public_repos} repos • ${u.followers} followers`;
-                    }
-                })
+                .then((u) => { if (statsEl) statsEl.textContent = `${u.public_repos} repos • ${u.followers} followers`; })
                 .catch(() => { if (statsEl) statsEl.textContent = ''; });
 
             const MAX_ITEMS = 3;
 
-            const render = (items) => {
-                if (!items.length) { setMessage('No recent public activity'); return; }
-                listEl.innerHTML = items.slice(0, MAX_ITEMS).map((it) => `
+            fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=30`)
+                .then(r => r.ok ? r.json() : [])
+                .then(events => {
+                    const items = [];
+                    const seenRepos = new Set();
+                    if (Array.isArray(events)) {
+                        for (const ev of events) {
+                            const d = describe(ev);
+                            const repo = ev.repo && ev.repo.name;
+                            if (!d || !repo || seenRepos.has(repo)) continue;
+                            seenRepos.add(repo);
+                            items.push({ ...d, repo, date: ev.created_at });
+                        }
+                    }
+                    if (!items.length) { setMessage('No recent public activity'); return; }
+                    listEl.innerHTML = items.slice(0, MAX_ITEMS).map((it) => `
                         <div class="github-activity-item">
                             <span class="github-activity-icon"><i class="fa-solid ${it.icon}"></i></span>
                             <div class="github-activity-content">
@@ -1235,80 +3250,16 @@
                                 <span class="github-activity-time">${timeAgo(it.date)}</span>
                             </div>
                         </div>`).join('');
-            };
-
-            Promise.all([
-                fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=30`)
-                    .then((r) => r.ok ? r.json() : []).catch(() => []),
-                fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed&type=owner`)
-                    .then((r) => r.ok ? r.json() : []).catch(() => [])
-            ]).then(([events, repos]) => {
-                const items = [];
-                const seenRepos = new Set();
-
-                if (Array.isArray(events)) {
-                    for (const ev of events) {
-                        const d = describe(ev);
-                        const repo = ev.repo && ev.repo.name;
-                        if (!d || !repo || seenRepos.has(repo)) continue;
-                        seenRepos.add(repo);
-                        items.push({ ...d, repo, date: ev.created_at });
-                    }
-                }
-
-                if (Array.isArray(repos)) {
-                    for (const r of repos) {
-                        if (r.fork || seenRepos.has(r.full_name)) continue;
-                        seenRepos.add(r.full_name);
-                        items.push({
-                            icon: 'fa-code-commit',
-                            text: 'Pushed a commit',
-                            repo: r.full_name,
-                            date: r.pushed_at
-                        });
-                    }
-                }
-
-                items.sort((a, b) => new Date(b.date) - new Date(a.date));
-                render(items);
-            }).catch(() => setMessage('Could not load activity'));
+                })
+                .catch(() => setMessage('Could not load activity'));
         })();
-
-        const commands = {
-            whoami: "<span style='color:#c7c7c7'>My name is </span><span style='color:#e5c07b'>Gaurav Bondalapati</span>.<br><span style='color:#c7c7c7'>I'm a </span><span style='color:#98c379'>developer</span><span style='color:#c7c7c7'> from Austin, Texas specializing in Python, Java, and JavaScript.</span><br><br><span style='color:#7f848e'>-></span> <span style='color:#c7c7c7'>Find out what I code in by running </span><span style='color:#e5c07b'>'skills'</span>",
-            skills: "<span style='color:#c7c7c7'>I'm skilled in:</span><br><br><span style='color:#6ec2e8'>Python</span><br><span style='color:#6ec2e8'>Java</span><br><span style='color:#6ec2e8'>JavaScript</span><br><span style='color:#6ec2e8'>HTML & CSS</span>",
-            github: "<a href='https://github.com/gauravbondalapati' target='_blank' class='modern-link'>My GitHub Profile</a>",
-            socials: "<a href='https://github.com/gauravbondalapati' target='_blank' class='modern-link'>GitHub Profile</a>",
-            projects: "<span style='color:#c7c7c7'>Working on open sourcing my projects</span><br><span style='color:#7f848e'>-</span> <span style='color:#c7c7c7'>Keep an eye on my GitHub for updates</span><br><span style='color:#7f848e'>-</span> <span style='color:#c7c7c7'>Various tools and applications in development</span>",
-            clear: "Clears the terminal screen",
-            cls: "Clears the terminal screen",
-            help: "Gives a list of available commands"
-        };
-
-        function isMobile() {
-            return window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-        }
 
         function updateWelcomeTimes() {
             const now = new Date();
-
-            const torontoOptions = {
-                timeZone: 'America/Chicago',
-                hour: 'numeric',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true
-            };
+            const torontoOptions = { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true };
             const torontoTime = now.toLocaleTimeString('en-US', torontoOptions);
-
-            const userOptions = {
-                hour: 'numeric',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true
-            };
+            const userOptions = { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true };
             const userTime = now.toLocaleTimeString('en-US', userOptions);
-
             const torontoDate = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
             const userDate = new Date(now.toLocaleString('en-US'));
             const diffMs = torontoDate - userDate;
@@ -1317,62 +3268,39 @@
             const torontoEl = document.getElementById('toronto-time');
             const userEl = document.getElementById('user-time');
             const comparisonEl = document.getElementById('time-comparison');
-
             if (torontoEl) torontoEl.textContent = torontoTime;
             if (userEl) userEl.textContent = userTime;
-
             if (comparisonEl) {
                 if (diffHours === 0) {
-                    comparisonEl.innerHTML = "<span style='color:#98c379'>You're in the same timezone as me!</span>";
-                } else if (diffHours > 0) {
-                    comparisonEl.innerHTML = `<span style='color:#e5c07b'>Austin is ${Math.abs(diffHours)} hour${Math.abs(diffHours) !== 1 ? 's' : ''} ahead of you</span>`;
+                    comparisonEl.innerHTML = "<span style='color:var(--accent-green)'>You're in the same timezone as me!</span>";
                 } else {
-                    comparisonEl.innerHTML = `<span style='color:#e5c07b'>Austin is ${Math.abs(diffHours)} hour${Math.abs(diffHours) !== 1 ? 's' : ''} behind you</span>`;
+                    comparisonEl.innerHTML = `<span style='color:var(--accent-yellow)'>Austin is ${Math.abs(diffHours)} hour${Math.abs(diffHours) !== 1 ? 's' : ''} ${diffHours > 0 ? 'ahead of' : 'behind'} you</span>`;
                 }
             }
-        }
-
-        function showMobileNotice() {
-            if (isMobile()) document.getElementById('mobile-notice').style.display = 'flex';
         }
 
         function updateClockWidget() {
             const now = new Date();
             const torontoTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
             const userTime = now;
-
-            const torontoOffset = -5; // Chicago central standard/daylight offset approximate
+            const torontoOffset = -5;
             const userOffset = -now.getTimezoneOffset() / 60;
             const diffHours = Math.round((torontoOffset - userOffset));
 
             setClockHands('toronto', torontoTime);
-
             setClockHands('user', userTime);
 
             const userTzEl = document.getElementById('user-tz');
             if (userTzEl) {
                 try {
-                    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-                    userTzEl.textContent = tz || 'Local Time';
+                    userTzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local Time';
                 } catch (e) {
                     userTzEl.textContent = 'Local Time';
                 }
             }
-
-            const torontoDiff = document.getElementById('toronto-diff');
             const userDiff = document.getElementById('user-diff');
-
-            if (torontoDiff) {
-                torontoDiff.textContent = '+0HRS';
-            }
             if (userDiff) {
-                if (diffHours === 0) {
-                    userDiff.textContent = '+0HRS';
-                } else if (diffHours > 0) {
-                    userDiff.textContent = `+${Math.abs(diffHours)}HRS`;
-                } else {
-                    userDiff.textContent = `${diffHours}HRS`;
-                }
+                userDiff.textContent = diffHours === 0 ? '+0HRS' : `${diffHours > 0 ? '+' : ''}${diffHours}HRS`;
             }
         }
 
@@ -1380,7 +3308,6 @@
             const hours = time.getHours();
             const minutes = time.getMinutes();
             const seconds = time.getSeconds();
-
             const hourDeg = (hours % 12) * 30 + minutes * 0.5;
             const minuteDeg = minutes * 6;
             const secondDeg = seconds * 6;
@@ -1388,7 +3315,6 @@
             const hourHand = document.getElementById(`${prefix}-hour`);
             const minuteHand = document.getElementById(`${prefix}-minute`);
             const secondHand = document.getElementById(`${prefix}-second`);
-
             if (hourHand) hourHand.style.transform = `rotate(${hourDeg}deg)`;
             if (minuteHand) minuteHand.style.transform = `rotate(${minuteDeg}deg)`;
             if (secondHand) secondHand.style.transform = `rotate(${secondDeg}deg)`;
@@ -1403,24 +3329,16 @@
             }, 300);
         }
 
-        const style = document.createElement('style');
-        style.textContent = '@keyframes fadeOut{from{opacity:1}to{opacity:0}}';
-        document.head.appendChild(style);
-
-        document.getElementById('mobile-notice')?.addEventListener('click', function (e) {
-            if (e.target === this) dismissMobileNotice();
-        });
-
         window.addEventListener('load', () => {
-            showMobileNotice();
+            if (isMobile()) document.getElementById('mobile-notice').style.display = 'flex';
             updateWelcomeTimes();
             updateClockWidget();
             setInterval(updateWelcomeTimes, 1000);
             setInterval(updateClockWidget, 1000);
             terminal.style.display = 'flex';
             if (input) input.focus();
-            animationComplete = true;
             updateTerminalSize();
+            ThemeManager.load();
         });
 
         function updateTerminalSize() {
@@ -1431,11 +3349,7 @@
         }
 
         window.addEventListener('resize', updateTerminalSize);
-
-        const resizeObserver = new ResizeObserver(() => {
-            updateTerminalSize();
-        });
-        resizeObserver.observe(terminal);
+        new ResizeObserver(() => updateTerminalSize()).observe(terminal);
 
         document.querySelectorAll('.macos-btn').forEach(button => {
             button.addEventListener('click', function () {
@@ -1467,8 +3381,7 @@
                             reopenDiv.innerHTML = "You've closed/minimized my portfolio, press anywhere to reopen";
                             document.body.appendChild(reopenDiv);
                             document.body.addEventListener('click', function reopenListener() {
-                                const reopenMessage = document.getElementById('reopen-message');
-                                if (reopenMessage) reopenMessage.remove();
+                                document.getElementById('reopen-message')?.remove();
                                 terminal.style.display = 'flex';
                                 setTimeout(() => {
                                     terminal.classList.remove('minimized');
@@ -1482,54 +3395,140 @@
             });
         });
 
-        terminal.addEventListener('click', () => input.focus());
+        terminal.addEventListener('click', () => {
+            if (!NanoEditor.active && !GameSuite.activeGame) input.focus();
+        });
+
+        input.addEventListener('input', () => terminalAudio.playClick(false));
 
         input.addEventListener('keydown', function (event) {
-            if (event.key === 'ArrowUp' && commandsran.length > 0) {
+            if (event.key === 'ArrowUp') {
                 event.preventDefault();
-                input.value = commandsran.pop();
+                const prev = SessionHistory.getPrevious();
+                if (prev !== null) input.value = prev;
+            } else if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                const next = SessionHistory.getNext();
+                if (next !== null) input.value = next;
             } else if (event.key === 'Tab') {
                 event.preventDefault();
-                const matchingCommands = Object.keys(commands).filter(c => c.startsWith(input.value.toLowerCase()));
+                const allCommands = [...Object.keys(commands), 'theme', 'matrix', 'nano', 'snake', 'tetris', 'pong', 'sound', 'crt', 'ascii', 'history'];
+                const matchingCommands = allCommands.filter(c => c.startsWith(input.value.toLowerCase()));
                 if (matchingCommands.length === 1) input.value = matchingCommands[0];
             } else if (event.key === 'Enter') {
+                terminalAudio.playClick(true);
                 const commandInput = input.value;
-                const command = commandInput.toLowerCase();
+                const rawCmd = commandInput.trim();
+                const commandParts = rawCmd.split(/\s+/);
+                const command = commandParts[0].toLowerCase();
+                const arg = commandParts.slice(1).join(' ');
 
                 if (command === 'cls' || command === 'clear') {
                     while (outputContainer.children.length > 1) {
                         outputContainer.removeChild(outputContainer.children[0]);
                     }
                     input.value = '';
+                    SessionHistory.add(rawCmd);
                     return;
                 }
 
                 const newOutput = document.createElement('div');
                 newOutput.classList.add('command-line');
-                newOutput.innerHTML = `<span class="prompt" style="color:#c7c7c7">gaurav@Gauravs-MacBook-Pro ~ % </span><span style="color:#ccc">${commandInput}</span>`;
+                newOutput.innerHTML = `<span class="prompt" style="color:var(--text-secondary)">gaurav@Gauravs-MacBook-Pro ~ % </span><span style="color:#ccc">${commandInput}</span>`;
 
                 const commandResult = document.createElement('div');
                 commandResult.classList.add('command-output');
-                commandsran.push(commandInput);
+                SessionHistory.add(rawCmd);
 
                 if (commands[command]) {
                     if (command === 'help') {
-                        commandResult.innerHTML = "<span style='color:#c7c7c7'>Here are all the commands you can use:</span><br><br>" +
-                            "<span style='color:#6ec2e8'>whoami</span> <span style='color:#7f848e'>- Learn more about me</span><br>" +
-                            "<span style='color:#6ec2e8'>skills</span> <span style='color:#7f848e'>- View programming languages & skills</span><br>" +
-                            "<span style='color:#6ec2e8'>github</span> <span style='color:#7f848e'>- View GitHub profile</span><br>" +
-                            "<span style='color:#6ec2e8'>socials</span> <span style='color:#7f848e'>- Social media & contact info</span><br>" +
-                            "<span style='color:#6ec2e8'>projects</span> <span style='color:#7f848e'>- Current development work</span><br>" +
-                            "<span style='color:#6ec2e8'>clear</span> <span style='color:#7f848e'>- Clear the terminal screen</span><br>" +
-                            "<span style='color:#6ec2e8'>help</span> <span style='color:#7f848e'>- Show this help menu</span><br><br>" +
-                            "<span style='color:#7f848e'>Tip: Use Tab for command auto-completion</span>";
+                        commandResult.innerHTML = "<span style='color:var(--text-secondary)'>Here are all the commands you can use:</span><br><br>" +
+                            "<span style='color:var(--accent-cyan)'>whoami</span> <span style='color:var(--text-muted)'>- Learn more about me</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>skills</span> <span style='color:var(--text-muted)'>- View programming languages & skills</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>github</span> <span style='color:var(--text-muted)'>- View GitHub profile</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>socials</span> <span style='color:var(--text-muted)'>- Social media & contact info</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>projects</span> <span style='color:var(--text-muted)'>- Current development work</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>theme &lt;name&gt;</span> <span style='color:var(--text-muted)'>- Switch theme: default, dracula, nord, catppuccin, synthwave, matrix</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>matrix / matrix off</span> <span style='color:var(--text-muted)'>- Turn full screen Matrix rain on/off</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>nano &lt;filename&gt;</span> <span style='color:var(--text-muted)'>- Launch mock terminal text editor</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>snake / tetris / pong</span> <span style='color:var(--text-muted)'>- Play retro arcade games in terminal</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>sound on / off</span> <span style='color:var(--text-muted)'>- Toggle keyboard clicking sounds</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>crt on / off</span> <span style='color:var(--text-muted)'>- Toggle monitor scanline curvature glow</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>ascii &lt;preset/text&gt;</span> <span style='color:var(--text-muted)'>- Render presets (robot, cat, computer, keyboard, github, skull) or custom text</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>history</span> <span style='color:var(--text-muted)'>- Display session command history</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>clear</span> <span style='color:var(--text-muted)'>- Clear the terminal screen</span><br>" +
+                            "<span style='color:var(--accent-cyan)'>help</span> <span style='color:var(--text-muted)'>- Show this help menu</span><br><br>" +
+                            "<span style='color:var(--text-muted)'>Tip: Use Tab for command auto-completion or Up/Down arrows for history</span>";
                     } else {
                         commandResult.innerHTML = commands[command];
                     }
                 } else if (command === '') {
                     commandResult.innerHTML = '';
+                } else if (command === 'theme') {
+                    if (arg) {
+                        if (ThemeManager.setTheme(arg)) {
+                            commandResult.innerHTML = `<span>Theme updated to: <b>${arg}</b></span>`;
+                        } else {
+                            commandResult.innerHTML = `<span class="error">Unknown theme: ${arg}</span><br><span>Available: default, dracula, nord, catppuccin, synthwave, matrix</span>`;
+                        }
+                    } else {
+                        commandResult.innerHTML = `<span>Current theme: ${ThemeManager.current}</span><br><span>Usage: theme &lt;name&gt;</span>`;
+                    }
+                } else if (command === 'matrix') {
+                    if (arg === 'off') {
+                        ThemeManager.setTheme('default');
+                        commandResult.innerHTML = `<span>Matrix mode disabled. Returned to default theme.</span>`;
+                    } else {
+                        ThemeManager.setTheme('matrix');
+                        commandResult.innerHTML = `<span>Matrix mode enabled. Run 'matrix off' to disable.</span>`;
+                    }
+                } else if (command === 'nano') {
+                    NanoEditor.open(arg);
+                    commandResult.innerHTML = `<span>Opening mock nano editor...</span>`;
+                } else if (command === 'snake') {
+                    GameSuite.startSnake();
+                    commandResult.innerHTML = `<span>Launching Snake...</span>`;
+                } else if (command === 'tetris') {
+                    GameSuite.startTetris();
+                    commandResult.innerHTML = `<span>Launching Tetris...</span>`;
+                } else if (command === 'pong') {
+                    GameSuite.startPong();
+                    commandResult.innerHTML = `<span>Launching Pong...</span>`;
+                } else if (command === 'sound') {
+                    if (arg === 'on') {
+                        terminalAudio.enabled = true;
+                        commandResult.innerHTML = `<span>Keyboard sound feedback enabled.</span>`;
+                    } else if (arg === 'off') {
+                        terminalAudio.enabled = false;
+                        commandResult.innerHTML = `<span>Keyboard sound feedback disabled.</span>`;
+                    } else {
+                        commandResult.innerHTML = `<span>Usage: sound on / off</span>`;
+                    }
+                } else if (command === 'crt') {
+                    if (arg === 'on' || arg === 'off') {
+                        CrtMode.toggle(arg);
+                        commandResult.innerHTML = `<span>CRT Scanline Overlay turned ${arg}.</span>`;
+                    } else {
+                        commandResult.innerHTML = `<span>Usage: crt on / off</span>`;
+                    }
+                } else if (command === 'history') {
+                    commandResult.innerHTML = SessionHistory.list.map((h, i) => ` ${i + 1}  ${h}`).join('<br>');
+                } else if (command === 'ascii') {
+                    if (arg) {
+                        if (AsciiArt.presets[arg.toLowerCase()]) {
+                            commandResult.innerHTML = `<pre style="color:var(--accent-cyan);line-height:1.2;font-size:12px">${AsciiArt.presets[arg.toLowerCase()]}</pre>`;
+                        } else {
+                            commandResult.innerHTML = `<pre style="color:var(--accent-green);line-height:1.2;font-size:12px">${AsciiArt.renderText(arg)}</pre>`;
+                        }
+                    } else {
+                        commandResult.innerHTML = `<span>Usage: ascii &lt;preset&gt; or ascii &lt;text&gt;</span><br><span>Presets: robot, cat, computer, keyboard, github, skull</span>`;
+                    }
+                } else if (EasterEggs[commandInput.toLowerCase()]) {
+                    commandResult.innerHTML = EasterEggs[commandInput.toLowerCase()];
+                } else if (EasterEggs[command]) {
+                    commandResult.innerHTML = EasterEggs[command];
                 } else {
-                    commandResult.innerHTML = `<span class="error">zsh: command not found: ${commandInput}</span><br><span style="color:#7f848e">Type 'help' to see available commands</span>`;
+                    commandResult.innerHTML = `<span class="error">zsh: command not found: ${commandInput}</span><br><span style="color:var(--text-muted)">Type 'help' to see available commands</span>`;
                 }
 
                 outputContainer.insertBefore(newOutput, input.parentElement);
@@ -1651,6 +3650,180 @@
                 setTimeout(updateTerminalSize, 200);
             }
         }, { passive: false });
+
+
+        // ----------------------------------------------------
+        // WIDGET INTERACTIVE LOGIC (widgets.js code)
+        // ----------------------------------------------------
+        const QuotesWidget = {
+            list: [
+                { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+                { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+                { text: "Simplicity is the soul of efficiency.", author: "Austin Freeman" },
+                { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+                { text: "The screen is a window through which one sees a virtual world.", author: "Ivan Sutherland" }
+            ],
+            index: 0,
+            timer: null,
+            start() {
+                const textEl = document.getElementById('quote-text');
+                const authorEl = document.getElementById('quote-author');
+                if (!textEl || !authorEl) return;
+                this.timer = setInterval(() => {
+                    textEl.style.opacity = '0';
+                    authorEl.style.opacity = '0';
+                    setTimeout(() => {
+                        this.index = (this.index + 1) % this.list.length;
+                        const quote = this.list[this.index];
+                        textEl.textContent = `"${quote.text}"`;
+                        authorEl.textContent = `— ${quote.author}`;
+                        textEl.style.opacity = '1';
+                        authorEl.style.opacity = '1';
+                    }, 500);
+                }, 6000);
+            }
+        };
+
+        function initActivitiesAccordion() {
+            document.querySelectorAll('.activity-header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const card = header.parentElement;
+                    const wasExpanded = card.classList.contains('expanded');
+                    document.querySelectorAll('.activity-card').forEach(c => c.classList.remove('expanded'));
+                    if (!wasExpanded) card.classList.add('expanded');
+                });
+            });
+        }
+
+        const SpotifyPlayer = {
+            isPlaying: true,
+            tracks: [
+                { title: "Starboy", artist: "The Weeknd" },
+                { title: "Blinding Lights", artist: "The Weeknd" },
+                { title: "One Dance", artist: "Drake" },
+                { title: "Mockingbird", artist: "Eminem" },
+                { title: "Sweater Weather", artist: "The Neighbourhood" }
+            ],
+            index: 0,
+            init() {
+                const playBtn = document.getElementById('music-play-btn');
+                const prevBtn = document.getElementById('music-prev-btn');
+                const nextBtn = document.getElementById('music-next-btn');
+                const vinyl = document.getElementById('spotify-vinyl');
+                const titleEl = document.getElementById('now-playing-title');
+                const artistEl = document.getElementById('now-playing-artist');
+                if (!playBtn) return;
+
+                const updateUI = () => {
+                    const track = this.tracks[this.index];
+                    titleEl.textContent = track.title;
+                    artistEl.textContent = track.artist;
+                    if (this.isPlaying) {
+                        vinyl.style.animationPlayState = 'running';
+                        playBtn.className = "fa-solid fa-circle-pause";
+                    } else {
+                        vinyl.style.animationPlayState = 'paused';
+                        playBtn.className = "fa-solid fa-circle-play";
+                    }
+                };
+                playBtn.addEventListener('click', () => {
+                    this.isPlaying = !this.isPlaying;
+                    updateUI();
+                });
+                prevBtn.addEventListener('click', () => {
+                    this.index = (this.index - 1 + this.tracks.length) % this.tracks.length;
+                    updateUI();
+                });
+                nextBtn.addEventListener('click', () => {
+                    this.index = (this.index + 1) % this.tracks.length;
+                    updateUI();
+                });
+                updateUI();
+            }
+        };
+
+        const GalleryLightbox = {
+            init() {
+                const items = document.querySelectorAll('.gallery-item');
+                const lightbox = document.getElementById('lightbox-overlay');
+                const closeBtn = document.getElementById('lightbox-close-btn');
+                const placeholder = document.getElementById('lightbox-placeholder-content');
+                if (!lightbox) return;
+
+                items.forEach(item => {
+                    item.addEventListener('click', () => {
+                        const label = item.querySelector('.gallery-item-placeholder span').textContent;
+                        placeholder.innerHTML = `
+                            <div class="lightbox-placeholder">
+                                <i class="fa-regular fa-image" style="font-size: 60px; color: var(--accent-cyan); margin-bottom: 20px;"></i>
+                                <span style="font-size: 16px; font-weight: bold; color: #fff;">${label}</span>
+                                <span style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">(High resolution placeholder)</span>
+                            </div>`;
+                        lightbox.style.display = 'flex';
+                    });
+                });
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox || e.target === closeBtn || closeBtn.contains(e.target)) {
+                        lightbox.style.display = 'none';
+                    }
+                });
+            }
+        };
+
+        const WorldMapWidget = {
+            pins: [
+                { id: 'austin', name: 'Austin, TX', country: 'USA', notes: 'Home. Current focus is Robotics and AI.', x: 175, y: 145 },
+                { id: 'toronto', name: 'Toronto', country: 'Canada', notes: 'Visited family, beautiful place.', x: 200, y: 110 },
+                { id: 'london', name: 'London', country: 'UK', notes: 'Explored historic landmarks.', x: 380, y: 95 },
+                { id: 'paris', name: 'Paris', country: 'France', notes: 'Art, culture, and architecture.', x: 395, y: 108 },
+                { id: 'tokyo', name: 'Tokyo', country: 'Japan', notes: 'Fascinated by advanced robotics and tech.', x: 740, y: 135 }
+            ],
+            init() {
+                const svg = document.getElementById('world-map-svg');
+                const tooltip = document.getElementById('map-tooltip');
+                if (!svg || !tooltip) return;
+
+                this.pins.forEach(pin => {
+                    const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    pulse.setAttribute('cx', pin.x);
+                    pulse.setAttribute('cy', pin.y);
+                    pulse.setAttribute('r', '6');
+                    pulse.setAttribute('class', 'map-pin-pulse');
+                    svg.appendChild(pulse);
+
+                    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    circle.setAttribute('cx', pin.x);
+                    circle.setAttribute('cy', pin.y);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('class', 'map-pin');
+                    circle.setAttribute('data-id', pin.id);
+                    circle.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        svg.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                        svg.style.transformOrigin = `${pin.x}px ${pin.y}px`;
+                        svg.style.transform = 'scale(2.2)';
+                        tooltip.innerHTML = `
+                            <div class="map-tooltip-title">${pin.name}, ${pin.country}</div>
+                            <div class="map-tooltip-desc">${pin.notes}</div>`;
+                        tooltip.style.display = 'block';
+                    });
+                    svg.appendChild(circle);
+                });
+
+                svg.addEventListener('click', () => {
+                    svg.style.transform = 'scale(1)';
+                    tooltip.style.display = 'none';
+                });
+            }
+        };
+
+        window.addEventListener('load', () => {
+            QuotesWidget.start();
+            initActivitiesAccordion();
+            SpotifyPlayer.init();
+            GalleryLightbox.init();
+            WorldMapWidget.init();
+        });
     </script>
 </body>
 
